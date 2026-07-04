@@ -1,0 +1,4359 @@
+
+==================================================
+Notebook: 1_clean.ipynb
+==================================================
+
+
+--- Code Output Cell 3 ---
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 984 entries, 0 to 983
+Data columns (total 25 columns):
+ #   Column                    Non-Null Count  Dtype  
+---  ------                    --------------  -----  
+ 0   PerformInd                984 non-null    int64  
+ 1   id                        984 non-null    int64  
+ 2   FinancialHealthScore      944 non-null    float64
+ 3   SupplierAssociationYears  902 non-null    float64
+ 4   SupplierIncome            984 non-null    float64
+ 5   SupplierLocationCode      949 non-null    object 
+ 6   SupplierCategory          984 non-null    object 
+ 7   Last3MVisit               984 non-null    float64
+ 8   Last6MVsit                984 non-null    int64  
+ 9   Last12MVisit              984 non-null    int64  
+ 10  LAST36MVISIT              984 non-null    int64  
+ 11  SupplierVist6M            984 non-null    int64  
+ 12  SupplierVisits12M         984 non-null    int64  
+ 13  SupplierVisit24M          984 non-null    int64  
+ 14  Supplier_Distance         984 non-null    object 
+ 15  SelfAppraisalQ1           984 non-null    int64  
+ 16  SelfAppraisalQ2           984 non-null    int64  
+ 17  SelfAppraisalQ3           984 non-null    int64  
+ 18  SelfAppraisalQ4           984 non-null    int64  
+ 19  SelfAppraisalQ5           984 non-null    int64  
+ 20  SelfAppraisalQ6           984 non-null    int64  
+ 21  FeedbackLastYear          984 non-null    int64  
+ 22  FeedbackThisYear          984 non-null    int64  
+ 23  SupplierValueCategory     984 non-null    object 
+ 24  IsSupplierListedComp      984 non-null    object 
+dtypes: float64(4), int64(16), object(5)
+memory usage: 192.3+ KB
+
+
+--- Code Output Cell 4 ---
+
+(984, 25)
+
+                          count unique         top freq               mean  \
+PerformInd                984.0    NaN         NaN  NaN           0.214431   
+id                        984.0    NaN         NaN  NaN  1000004946.588415   
+FinancialHealthScore      944.0    NaN         NaN  NaN           8.403602   
+SupplierAssociationYears  902.0    NaN         NaN  NaN          39.424612   
+SupplierIncome            984.0    NaN         NaN  NaN        5064.203652   
+SupplierLocationCode        949      7           D  205                NaN   
+SupplierCategory            984      4      Silver  371                NaN   
+Last3MVisit               984.0    NaN         NaN  NaN           7.069338   
+Last6MVsit                984.0    NaN         NaN  NaN          11.486789   
+Last12MVisit              984.0    NaN         NaN  NaN          15.832317   
+LAST36MVISIT              984.0    NaN         NaN  NaN          25.396341   
+SupplierVist6M            984.0    NaN         NaN  NaN           1.956301   
+SupplierVisits12M         984.0    NaN         NaN  NaN           5.412602   
+SupplierVisit24M          984.0    NaN         NaN  NaN            9.42378   
+Supplier_Distance           984      3           C  496                NaN   
+SelfAppraisalQ1           984.0    NaN         NaN  NaN           4.493902   
+SelfAppraisalQ2           984.0    NaN         NaN  NaN           4.619919   
+SelfAppraisalQ3           984.0    NaN         NaN  NaN           4.445122   
+SelfAppraisalQ4           984.0    NaN         NaN  NaN           4.403455   
+SelfAppraisalQ5           984.0    NaN         NaN  NaN           4.458333   
+SelfAppraisalQ6           984.0    NaN         NaN  NaN           4.528455   
+FeedbackLastYear          984.0    NaN         NaN  NaN           5.435976   
+FeedbackThisYear          984.0    NaN         NaN  NaN           5.482724   
+SupplierValueCategory       984      3  High Value  541                NaN   
+IsSupplierListedComp        984      2           N  629                NaN   
+
+                                  std          min            25%  \
+PerformInd                   0.410636          0.0            0.0   
+id                        2896.053736  999999999.0  1000002348.25   
+FinancialHealthScore         3.294204          1.0            6.0   
+SupplierAssociationYears    13.319616          5.0           30.0   
+SupplierIncome             883.118798  4001.075305    4473.168092   
+SupplierLocationCode              NaN          NaN            NaN   
+SupplierCategory                  NaN          NaN            NaN   
+Last3MVisit                  4.197356          0.0            4.0   
+Last6MVsit                   5.138947          0.0            8.0   
+Last12MVisit                 6.104993          1.0           12.0   
+LAST36MVISIT                 8.465322          3.0           19.0   
+SupplierVist6M               1.421074          0.0            1.0   
+SupplierVisits12M            2.668623          0.0            4.0   
+SupplierVisit24M             3.685263          0.0            7.0   
+Supplier_Distance                 NaN          NaN            NaN   
+SelfAppraisalQ1              2.813274          0.0            2.0   
+SelfAppraisalQ2              2.877253          0.0            2.0   
+SelfAppraisalQ3              2.817443          0.0            2.0   
+SelfAppraisalQ4              2.872118          0.0            2.0   
+SelfAppraisalQ5              2.874148          0.0            2.0   
+SelfAppraisalQ6              2.899329          0.0            2.0   
+FeedbackLastYear             1.045246          4.0            5.0   
+FeedbackThisYear             1.033373          4.0            5.0   
+SupplierValueCategory             NaN          NaN            NaN   
+IsSupplierListedComp              NaN          NaN            NaN   
+
+                                   50%            75%           max  
+PerformInd                         0.0            0.0           1.0  
+id                        1000004954.5  1000007538.25  1000009989.0  
+FinancialHealthScore               8.0           10.0          30.0  
+SupplierAssociationYears          40.0           50.0          64.0  
+SupplierIncome             5018.950477    5518.296777   12745.64756  
+SupplierLocationCode               NaN            NaN           NaN  
+SupplierCategory                   NaN            NaN           NaN  
+Last3MVisit                        7.0           11.0     17.083043  
+Last6MVsit                        12.0           15.0          23.0  
+Last12MVisit                      16.0           20.0          31.0  
+LAST36MVISIT                      25.0          31.25          49.0  
+SupplierVist6M                     2.0            3.0           4.0  
+SupplierVisits12M                  5.0            7.0          11.0  
+SupplierVisit24M                   9.0           12.0          19.0  
+Supplier_Distance                  NaN            NaN           NaN  
+SelfAppraisalQ1                    5.0            7.0           9.0  
+SelfAppraisalQ2                    5.0            7.0           9.0  
+SelfAppraisalQ3                    4.0            7.0           9.0  
+SelfAppraisalQ4                    4.0            7.0           9.0  
+SelfAppraisalQ5                    4.0            7.0           9.0  
+SelfAppraisalQ6                    5.0            7.0           9.0  
+FeedbackLastYear                   5.0            6.0           7.0  
+FeedbackThisYear                   5.0            6.0           7.0  
+SupplierValueCategory              NaN            NaN           NaN  
+IsSupplierListedComp               NaN            NaN           NaN  
+
+--- Code Output Cell 5 ---
+
+    PerformInd          id  FinancialHealthScore  SupplierAssociationYears  \
+0            0  1000009177                   7.0                      40.0   
+1            0  1000002565                   3.0                      58.0   
+2            0  1000005703                   5.0                       NaN   
+3            0  1000005949                  12.0                      19.0   
+4            0  1000004611                  16.0                      32.0   
+5            0  1000007190                   4.0                      34.0   
+6            0  1000005833                   3.0                      54.0   
+7            0  1000007757                   7.0                      28.0   
+8            0  1000008301                  12.0                      50.0   
+9            0  1000006836                  10.0                      48.0   
+10           0  1000008152                   4.0                      28.0   
+11           0  1000006396                   8.0                      38.0   
+12           0  1000003062                   6.0                      47.0   
+13           0  1000009606                  10.0                      52.0   
+14           0  1000001174                   5.0                      47.0   
+
+    SupplierIncome SupplierLocationCode SupplierCategory  Last3MVisit  \
+0      5267.423936                    E           Silver     5.000000   
+1      5552.679583                    E             Gold     9.000000   
+2      4035.159460                    B           Silver     9.000000   
+3      4805.919170                    C              Tin    13.000000   
+4      4199.292827                    A           Silver     8.000000   
+5      5887.463711                    C           Silver     7.000000   
+6      5068.731221                    C             Gold    11.000000   
+7      4534.772855                    B              Tin    13.000000   
+8      5093.359312                    C           Silver    14.000000   
+9      5885.194808                    C             Gold     5.000000   
+10     5266.860834                    D              Tin    14.000000   
+11     5665.211376                    D           Silver     7.415360   
+12     5852.560427                    E             Gold     9.000000   
+13     4735.752732                    C             Gold     6.796003   
+14     4202.812506                    F              Tin     5.000000   
+
+    Last6MVsit  Last12MVisit  ...  SelfAppraisalQ1  SelfAppraisalQ2  \
+0           14            16  ...                0                4   
+1           11            20  ...                3                6   
+2           11            16  ...                9                3   
+3           19            22  ...                1                4   
+4           10            18  ...                3                7   
+5           10            18  ...                4                1   
+6           13            15  ...                6                7   
+7           17            22  ...                9                5   
+8           19            23  ...                4                8   
+9            5            13  ...                3                3   
+10          18            21  ...                8                0   
+11           4             4  ...                5                1   
+12          12            21  ...                1                9   
+13           2             5  ...                6                8   
+14           8            16  ...                8                9   
+
+    SelfAppraisalQ3  SelfAppraisalQ4 SelfAppraisalQ5  SelfAppraisalQ6  \
+0                 3                8               8                4   
+1                 3                6               7                1   
+2                 7                2               2                0   
+3                 7                6               0                1   
+4                 7                2               1                5   
+5                 9                7               3                8   
+6                 6                3               1                9   
+7                 4                5               9                9   
+8                 7                7               9                9   
+9                 7                7               6                0   
+10                4                6               0                4   
+11                3                6               0                0   
+12                9                5               4                4   
+13                0                9               9                2   
+14                4                9               0                8   
+
+    FeedbackLastYear  FeedbackThisYear  SupplierValueCategory  \
+0                  6                 4              Mid Value   
+1                  5                 7              Mid Value   
+2                  6                 7              Low Value   
+3                  4                 5              Mid Value   
+4                  5                 5              Low Value   
+5                  6                 5              Low Value   
+6                  4                 7              Mid Value   
+7                  7                 4              Mid Value   
+8                  7                 5              Low Value   
+9                  6                 4              Low Value   
+10                 7                 7              Mid Value   
+11                 7                 7             High Value   
+12                 7                 4             High Value   
+13                 7                 5             High Value   
+14                 6                 6              Low Value   
+
+    IsSupplierListedComp  
+0                      Y  
+1                      Y  
+2                      N  
+3                      Y  
+4                      Y  
+5                      N  
+6                      Y  
+7                      N  
+8                      N  
+9                      N  
+10                     N  
+11                     N  
+12                     N  
+13                     N  
+14                     N  
+
+[15 rows x 25 columns]
+
+--- Code Output Cell 6 ---
+
+PerformInd                   0
+id                           0
+FinancialHealthScore        40
+SupplierAssociationYears    82
+SupplierIncome               0
+SupplierLocationCode        35
+SupplierCategory             0
+Last3MVisit                  0
+Last6MVsit                   0
+Last12MVisit                 0
+LAST36MVISIT                 0
+SupplierVist6M               0
+SupplierVisits12M            0
+SupplierVisit24M             0
+Supplier_Distance            0
+SelfAppraisalQ1              0
+SelfAppraisalQ2              0
+SelfAppraisalQ3              0
+SelfAppraisalQ4              0
+SelfAppraisalQ5              0
+SelfAppraisalQ6              0
+FeedbackLastYear             0
+FeedbackThisYear             0
+SupplierValueCategory        0
+IsSupplierListedComp         0
+dtype: int64
+
+--- Code Output Cell 7 ---
+
+PerformInd                    2
+id                          940
+FinancialHealthScore         23
+SupplierAssociationYears     57
+SupplierIncome              984
+SupplierLocationCode          7
+SupplierCategory              4
+Last3MVisit                 144
+Last6MVsit                   24
+Last12MVisit                 31
+LAST36MVISIT                 45
+SupplierVist6M                5
+SupplierVisits12M            12
+SupplierVisit24M             20
+Supplier_Distance             3
+SelfAppraisalQ1              10
+SelfAppraisalQ2              10
+SelfAppraisalQ3              10
+SelfAppraisalQ4              10
+SelfAppraisalQ5              10
+SelfAppraisalQ6              10
+FeedbackLastYear              4
+FeedbackThisYear              4
+SupplierValueCategory         3
+IsSupplierListedComp          2
+dtype: int64
+
+--- Code Output Cell 8 ---
+
+
+Column: PerformInd
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 2
+  Unique Vals : [0 1]
+  Mean        : 0.21443089430894308
+  Std         : 0.4106356649629766
+  Min         : 0.0
+  25%         : 0.0
+  50% (Median): 0.0
+  75%         : 0.0
+  Max         : 1.0
+
+Column: id
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 940
+  Unique Vals : [1000009177 1000002565 1000005703 1000005949 1000004611 1000007190
+ 1000005833 1000007757 1000008301 1000006836 1000008152 1000006396
+ 1000003062 1000009606 1000001174]
+  Mean        : 1000004946.5884147
+  Std         : 2896.0537359330765
+  Min         : 999999999.0
+  25%         : 1000002348.25
+  50% (Median): 1000004954.5
+  75%         : 1000007538.25
+  Max         : 1000009989.0
+
+Column: FinancialHealthScore
+  dtype       : float64
+  Non-Null    : 944
+  Null        : 40
+  Unique Count: 23
+  Unique Vals : [ 7.  3.  5. 12. 16.  4. 10.  8.  6. 11. nan 14.  2.  9. 13.]
+  Mean        : 8.403601694915254
+  Std         : 3.29420387449556
+  Min         : 1.0
+  25%         : 6.0
+  50% (Median): 8.0
+  75%         : 10.0
+  Max         : 30.0
+
+Column: SupplierAssociationYears
+  dtype       : float64
+  Non-Null    : 902
+  Null        : 82
+  Unique Count: 57
+  Unique Vals : [40. 58. nan 19. 32. 34. 54. 28. 50. 48. 38. 47. 52. 26. 25.]
+  Mean        : 39.42461197339246
+  Std         : 13.319616337268155
+  Min         : 5.0
+  25%         : 30.0
+  50% (Median): 40.0
+  75%         : 50.0
+  Max         : 64.0
+
+Column: SupplierIncome
+  dtype       : float64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 984
+  Unique Vals : [5267.42393617 5552.67958343 4035.15946027 4805.91916991 4199.29282693
+ 5887.46371074 5068.73122137 4534.77285476 5093.35931158 5885.19480778
+ 5266.86083432 5665.2113758  5852.56042704 4735.75273249 4202.81250635]
+  Mean        : 5064.203652290616
+  Std         : 883.118797596615
+  Min         : 4001.07530504465
+  25%         : 4473.168091615662
+  50% (Median): 5018.9504774753
+  75%         : 5518.29677738715
+  Max         : 12745.6475598738
+
+Column: SupplierLocationCode
+  dtype       : object
+  Non-Null    : 949
+  Null        : 35
+  Unique Count: 7
+  Unique Vals : ['E' 'B' 'C' 'A' 'D' 'F' nan 'U']
+  Most Frequent: D
+  Freq of Top  : 205
+
+Column: SupplierCategory
+  dtype       : object
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 4
+  Unique Vals : ['Silver' 'Gold' 'Tin' 'Platinum']
+  Most Frequent: Silver
+  Freq of Top  : 371
+
+Column: Last3MVisit
+  dtype       : float64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 144
+  Unique Vals : [ 5.          9.         13.          8.          7.         11.
+ 14.          7.41536047  6.79600312 12.          6.         10.
+  1.          4.          5.01805697]
+  Mean        : 7.069337959476553
+  Std         : 4.197355889440307
+  Min         : 0.0
+  25%         : 4.0
+  50% (Median): 7.0
+  75%         : 11.0
+  Max         : 17.0830430220813
+
+Column: Last6MVsit
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 24
+  Unique Vals : [14 11 19 10 13 17  5 18  4 12  2  8  1  7  3]
+  Mean        : 11.486788617886178
+  Std         : 5.138947116774565
+  Min         : 0.0
+  25%         : 8.0
+  50% (Median): 12.0
+  75%         : 15.0
+  Max         : 23.0
+
+Column: Last12MVisit
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 31
+  Unique Vals : [16 20 22 18 15 23 13 21  4  5 14 17  8  7  3]
+  Mean        : 15.832317073170731
+  Std         : 6.104992896607068
+  Min         : 1.0
+  25%         : 12.0
+  50% (Median): 16.0
+  75%         : 20.0
+  Max         : 31.0
+
+Column: LAST36MVISIT
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 45
+  Unique Vals : [21 38 32 29 30 36 20 23 24 37  8 31 14 27 22]
+  Mean        : 25.396341463414632
+  Std         : 8.465321925924039
+  Min         : 3.0
+  25%         : 19.0
+  50% (Median): 25.0
+  75%         : 31.25
+  Max         : 49.0
+
+Column: SupplierVist6M
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 5
+  Unique Vals : [2 1 3 0 4]
+  Mean        : 1.95630081300813
+  Std         : 1.4210741051646933
+  Min         : 0.0
+  25%         : 1.0
+  50% (Median): 2.0
+  75%         : 3.0
+  Max         : 4.0
+
+Column: SupplierVisits12M
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 12
+  Unique Vals : [ 8  2  4  6  5  1  9  7 10  3 11  0]
+  Mean        : 5.412601626016261
+  Std         : 2.668623257672586
+  Min         : 0.0
+  25%         : 4.0
+  50% (Median): 5.0
+  75%         : 7.0
+  Max         : 11.0
+
+Column: SupplierVisit24M
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 20
+  Unique Vals : [10  5  7  4 16  8  3  2 14  9 11 15  6 18 12]
+  Mean        : 9.423780487804878
+  Std         : 3.6852629910095622
+  Min         : 0.0
+  25%         : 7.0
+  50% (Median): 9.0
+  75%         : 12.0
+  Max         : 19.0
+
+Column: Supplier_Distance
+  dtype       : object
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 3
+  Unique Vals : ['C' 'M' 'F']
+  Most Frequent: C
+  Freq of Top  : 496
+
+Column: SelfAppraisalQ1
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 10
+  Unique Vals : [0 3 9 1 4 6 8 5 7 2]
+  Mean        : 4.4939024390243905
+  Std         : 2.813273908828966
+  Min         : 0.0
+  25%         : 2.0
+  50% (Median): 5.0
+  75%         : 7.0
+  Max         : 9.0
+
+Column: SelfAppraisalQ2
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 10
+  Unique Vals : [4 6 3 7 1 5 8 0 9 2]
+  Mean        : 4.619918699186992
+  Std         : 2.8772531254320817
+  Min         : 0.0
+  25%         : 2.0
+  50% (Median): 5.0
+  75%         : 7.0
+  Max         : 9.0
+
+Column: SelfAppraisalQ3
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 10
+  Unique Vals : [3 7 9 6 4 0 2 1 5 8]
+  Mean        : 4.445121951219512
+  Std         : 2.8174425077004157
+  Min         : 0.0
+  25%         : 2.0
+  50% (Median): 4.0
+  75%         : 7.0
+  Max         : 9.0
+
+Column: SelfAppraisalQ4
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 10
+  Unique Vals : [8 6 2 7 3 5 9 4 0 1]
+  Mean        : 4.403455284552845
+  Std         : 2.872118087984031
+  Min         : 0.0
+  25%         : 2.0
+  50% (Median): 4.0
+  75%         : 7.0
+  Max         : 9.0
+
+Column: SelfAppraisalQ5
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 10
+  Unique Vals : [8 7 2 0 1 3 9 6 4 5]
+  Mean        : 4.458333333333333
+  Std         : 2.8741475213058485
+  Min         : 0.0
+  25%         : 2.0
+  50% (Median): 4.0
+  75%         : 7.0
+  Max         : 9.0
+
+Column: SelfAppraisalQ6
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 10
+  Unique Vals : [4 1 0 5 8 9 2 6 7 3]
+  Mean        : 4.528455284552845
+  Std         : 2.8993287278714974
+  Min         : 0.0
+  25%         : 2.0
+  50% (Median): 5.0
+  75%         : 7.0
+  Max         : 9.0
+
+Column: FeedbackLastYear
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 4
+  Unique Vals : [6 5 4 7]
+  Mean        : 5.435975609756097
+  Std         : 1.0452462089134058
+  Min         : 4.0
+  25%         : 5.0
+  50% (Median): 5.0
+  75%         : 6.0
+  Max         : 7.0
+
+Column: FeedbackThisYear
+  dtype       : int64
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 4
+  Unique Vals : [4 7 5 6]
+  Mean        : 5.482723577235772
+  Std         : 1.03337307853628
+  Min         : 4.0
+  25%         : 5.0
+  50% (Median): 5.0
+  75%         : 6.0
+  Max         : 7.0
+
+Column: SupplierValueCategory
+  dtype       : object
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 3
+  Unique Vals : ['Mid Value' 'Low Value' 'High Value']
+  Most Frequent: High Value
+  Freq of Top  : 541
+
+Column: IsSupplierListedComp
+  dtype       : object
+  Non-Null    : 984
+  Null        : 0
+  Unique Count: 2
+  Unique Vals : ['Y' 'N']
+  Most Frequent: N
+  Freq of Top  : 629
+
+
+--- Code Output Cell 9 ---
+
+                    Variable  Type  \
+0                 PerformInd   Num   
+1                         id  Char   
+2       FinancialHealthScore   Num   
+3   SupplierAssociationYears   Num   
+4             SupplierIncome   Num   
+5       SupplierLocationCode  Char   
+6           SupplierCategory  Char   
+7                Last3MVisit   Num   
+8                 Last6MVsit   Num   
+9               Last12MVisit   Num   
+10              LAST36MVISIT   Num   
+11            SupplierVist6M   Num   
+12         SupplierVisits12M   Num   
+13          SupplierVisit24M   Num   
+14         Supplier_Distance  Char   
+15           SelfAppraisalQ1   Num   
+16           SelfAppraisalQ2   Num   
+17           SelfAppraisalQ3   Num   
+18           SelfAppraisalQ4   Num   
+19           SelfAppraisalQ5   Num   
+20           SelfAppraisalQ6   Num   
+21          FeedbackLastYear   Num   
+22          FeedbackThisYear   Num   
+23     SupplierValueCategory  Char   
+24      IsSupplierListedComp  Char   
+
+                                          Description  
+0   Post Change Management Performance — 1 = Excep...  
+1                         Supplier ID in the database  
+2   Financial Health Indicator, internally derived...  
+3     Number of years of association with the company  
+4               Income of supplier for a given period  
+5   Internal location-advantage-based coding — A, ...  
+6      Supplier categorization based on an old method  
+7   Visits by company's supplier relationship mana...  
+8   Visits by company's supplier relationship mana...  
+9   Visits by company's supplier relationship mana...  
+10  Visits by company's supplier relationship mana...  
+11  Owner of supplier company visits to the organi...  
+12  Owner of supplier company visits to the organi...  
+13  Owner of supplier company visits to the organi...  
+14  Proximity-based distance category — Close, Mid...  
+15  Self-Appraisal: Meeting delivery deadlines — S...  
+16  Self-Appraisal: Meeting order quantities — Sca...  
+17  Self-Appraisal: Meeting quality criterions — S...  
+18  Self-Appraisal: Meeting inspection criterions ...  
+19  Self-Appraisal: Meeting environment criterions...  
+20  Self-Appraisal: Meeting agility & adaptability...  
+21  Supplier feedback of the org (Last Year) — Sca...  
+22  Supplier feedback of the org (This Year) — Sca...  
+23  Supplier value to the organization — High, Mid...  
+24       Is supplier listed in stock market? — Y or N  
+
+--- Code Output Cell 10 ---
+
+BEFORE - column names (first 5):
+["'PerformInd'", "'id'", "'FinancialHealthScore'", "'SupplierAssociationYears'", "'SupplierIncome'", "'SupplierLocationCode'", "'SupplierCategory'", "'Last3MVisit'", "'Last6MVsit'", "'Last12MVisit'", "'LAST36MVISIT'", "'SupplierVist6M'", "'SupplierVisits12M'", "'SupplierVisit24M'", "'Supplier_Distance'", "'SelfAppraisalQ1'", "'SelfAppraisalQ2'", "'SelfAppraisalQ3'", "'SelfAppraisalQ4'", "'SelfAppraisalQ5'", "'SelfAppraisalQ6'", "'FeedbackLastYear'", "'FeedbackThisYear'", "'SupplierValueCategory'", "'IsSupplierListedComp'"]
+
+AFTER - column names (first 5):
+["'PerformInd'", "'id'", "'FinancialHealthScore'", "'SupplierAssociationYears'", "'SupplierIncome'", "'SupplierLocationCode'", "'SupplierCategory'", "'Last3MVisit'", "'Last6MVsit'", "'Last12MVisit'", "'LAST36MVISIT'", "'SupplierVist6M'", "'SupplierVisits12M'", "'SupplierVisit24M'", "'Supplier_Distance'", "'SelfAppraisalQ1'", "'SelfAppraisalQ2'", "'SelfAppraisalQ3'", "'SelfAppraisalQ4'", "'SelfAppraisalQ5'", "'SelfAppraisalQ6'", "'FeedbackLastYear'", "'FeedbackThisYear'", "'SupplierValueCategory'", "'IsSupplierListedComp'"]
+
+Object columns treated: ['SupplierLocationCode', 'SupplierCategory', 'Supplier_Distance', 'SupplierValueCategory', 'IsSupplierListedComp']
+
+Unique values after strip:
+  SupplierLocationCode: ['E', 'B', 'C', 'A', 'D', 'F', 'U']
+  SupplierCategory: ['Silver', 'Gold', 'Tin', 'Platinum']
+  Supplier_Distance: ['C', 'M', 'F']
+  SupplierValueCategory: ['Mid Value', 'Low Value', 'High Value']
+  IsSupplierListedComp: ['Y', 'N']
+
+
+--- Markdown Cell 11 ---
+
+## 1: Perform ID colmn check 
+    Column: PerformInd
+    dtype       : int64
+    Non-Null    : 984
+    Null        : 0
+    Unique Count: 2
+    Unique Vals : [0 1]
+    Mean        : 0.21443089430894308
+    Std         : 0.4106356649629766
+    Min         : 0.0
+    25%         : 0.0
+    50% (Median): 0.0
+    75%         : 0.0
+    Max         : 1.0
+
+    in DD: 
+    PerformInd	Num  	1 = Exceptional Performance post Change Management
+                         0 = Below Expectation Performance post Change Management
+
+
+
+--- Markdown Cell 13 ---
+
+## 2: id Column Check 
+    Column: id
+    dtype       : int64
+    Non-Null    : 984
+    Null        : 0
+    Unique Count: 940
+    Unique Vals : [1000009177 1000002565 1000005703 1000005949 1000004611 1000007190
+    1000005833 1000007757 1000008301 1000006836 1000008152 1000006396
+    1000003062 1000009606 1000001174]
+    Mean        : 1000004946.5884147
+    Std         : 2896.0537359330765
+    Min         : 999999999.0
+    25%         : 1000002348.25
+    50% (Median): 1000004954.5
+    75%         : 1000007538.25
+    Max         : 1000009989.0
+
+    in DD:
+     id	  Char	   Supplier ID in the database
+
+--- Code Output Cell 14 ---
+
+dtype       : int64
+Non-Null    : 984
+Null        : 0
+Unique Count: 940
+Unique Vals : [1000009177 1000002565 1000005703 1000005949 1000004611 1000007190
+ 1000005833 1000007757 1000008301 1000006836 1000008152 1000006396
+ 1000003062 1000009606 1000001174]
+
+count    9.840000e+02
+mean     1.000005e+09
+std      2.896054e+03
+min      1.000000e+09
+25%      1.000002e+09
+50%      1.000005e+09
+75%      1.000008e+09
+max      1.000010e+09
+Name: id, dtype: float64
+
+
+--- Code Output Cell 15 ---
+
+dtype after fix: object
+
+
+--- Code Output Cell 16 ---
+
+np.int64(44)
+
+--- Code Output Cell 17 ---
+
+85
+
+--- Code Output Cell 18 ---
+
+ID frequency distribution:
+1    899
+2     38
+3      3
+Name: count, dtype: int64
+
+
+--- Code Output Cell 19 ---
+
+IDs with 3 records: ['1000006396' '1000008376' '1000001698']
+
+   PerformInd          id  FinancialHealthScore  SupplierAssociationYears  \
+0           0  1000001698                   4.0                      46.0   
+1           0  1000001698                   5.0                      35.0   
+2           0  1000001698                  11.0                      54.0   
+3           0  1000006396                   8.0                      38.0   
+4           0  1000006396                   6.0                      56.0   
+5           0  1000006396                  10.0                      46.0   
+6           0  1000008376                  10.0                      22.0   
+7           0  1000008376                  10.0                      49.0   
+8           0  1000008376                   6.0                      44.0   
+
+   SupplierIncome SupplierLocationCode SupplierCategory  Last3MVisit  \
+0     4327.421125                    A             Gold     3.000000   
+1     4981.924318                    C              Tin     8.000000   
+2     5643.698142                    B           Silver     8.000000   
+3     5665.211376                    D           Silver     7.415360   
+4     4321.104775                    D           Silver     3.000000   
+5     5309.626849                    D             Gold     7.682799   
+6     4038.654007                    U              Tin     1.000000   
+7     5316.274771                    F           Silver     7.214964   
+8     5478.727875                    B           Silver     8.000000   
+
+   Last6MVsit  Last12MVisit  ...  SelfAppraisalQ1  SelfAppraisalQ2  \
+0          11            14  ...                4                6   
+1          12            13  ...                7                6   
+2          16            20  ...                4                6   
+3           4             4  ...                5                1   
+4           7            11  ...                6                9   
+5           8             9  ...                3                2   
+6           8            12  ...                0                4   
+7           5            12  ...                9                7   
+8          13            21  ...                0                9   
+
+   SelfAppraisalQ3  SelfAppraisalQ4 SelfAppraisalQ5  SelfAppraisalQ6  \
+0                0                1               7                5   
+1                5                4               2                8   
+2                4                3               1                0   
+3                3                6               0                0   
+4                6                5               6                6   
+5                5                4               5                2   
+6                2                8               0                2   
+7                6                1               0                2   
+8                4                8               6                3   
+
+   FeedbackLastYear  FeedbackThisYear  SupplierValueCategory  \
+0                 6                 5             High Value   
+1                 4                 7              Mid Value   
+2                 4                 5              Mid Value   
+3                 7                 7             High Value   
+4                 4                 6             High Value   
+5                 5                 7             High Value   
+6                 7                 6             High Value   
+7                 6                 6             High Value   
+8                 6                 5             High Value   
+
+   IsSupplierListedComp  
+0                     N  
+1                     Y  
+2                     Y  
+3                     N  
+4                     Y  
+5                     N  
+6                     N  
+7                     N  
+8                     N  
+
+[9 rows x 25 columns]
+
+--- Code Output Cell 20 ---
+
+IDs with 2 records: 38
+
+PerformInd combination counts:
+combo
+[0, 0]    21
+[0, 1]    13
+[1, 1]     4
+Name: count, dtype: int64
+
+
+--- Code Output Cell 21 ---
+
+
+--- PerformInd = [0,0] --- Count: 21
+
+     PerformInd          id  FinancialHealthScore  SupplierAssociationYears  \
+760           0  1000000224                   2.0                      48.0   
+643           0  1000000224                   7.0                      60.0   
+577           0  1000000344                   5.0                      43.0   
+287           0  1000000344                   3.0                      54.0   
+30            0  1000001222                  12.0                      45.0   
+458           0  1000001222                   8.0                      40.0   
+610           0  1000001780                  10.0                      34.0   
+525           0  1000001780                  13.0                       NaN   
+670           0  1000002565                   7.0                       NaN   
+1             0  1000002565                   3.0                      58.0   
+542           0  1000002774                   9.0                      23.0   
+722           0  1000002774                   9.0                      26.0   
+599           0  1000002799                  11.0                      45.0   
+579           0  1000002799                  10.0                      39.0   
+752           0  1000003392                  10.0                      28.0   
+130           0  1000003392                  15.0                      37.0   
+316           0  1000003674                   8.0                      57.0   
+136           0  1000003674                  13.0                      37.0   
+646           0  1000003992                   6.0                      29.0   
+53            0  1000003992                  13.0                      23.0   
+726           0  1000004156                  13.0                      45.0   
+272           0  1000004156                   9.0                      48.0   
+55            0  1000004281                   8.0                      27.0   
+222           0  1000004281                  10.0                      48.0   
+188           0  1000005187                   2.0                      52.0   
+61            0  1000005187                  10.0                       NaN   
+439           0  1000007249                  11.0                      61.0   
+636           0  1000007249                   NaN                      38.0   
+558           0  1000007322                   5.0                       NaN   
+310           0  1000007322                   7.0                      59.0   
+649           0  1000007530                   5.0                      38.0   
+297           0  1000007530                   6.0                      30.0   
+526           0  1000007664                   9.0                      40.0   
+348           0  1000007664                   7.0                      40.0   
+710           0  1000008189                   4.0                      59.0   
+161           0  1000008189                  12.0                      59.0   
+241           0  1000008402                   8.0                      37.0   
+723           0  1000008402                   2.0                      49.0   
+46            0  1000009034                   8.0                      48.0   
+466           0  1000009034                   5.0                      29.0   
+253           0  1000009886                   8.0                      44.0   
+238           0  1000009886                  12.0                      31.0   
+
+     SupplierIncome SupplierLocationCode SupplierCategory  Last3MVisit  \
+760     5555.888813                    C           Silver    11.000000   
+643     5080.554271                    D           Silver    11.000000   
+577     5308.931170                    F              Tin    10.000000   
+287     5516.232708                    C             Gold     0.000000   
+30      4223.065582                    D           Silver     3.000000   
+458     4019.095512                    F             Gold     9.000000   
+610     5390.813565                    F              Tin     6.640511   
+525     5825.689526                    E             Gold     4.000000   
+670     4297.310599                    F           Silver     9.000000   
+1       5552.679583                    E             Gold     9.000000   
+542     4399.156108                    C              Tin     3.000000   
+722     4292.471136                    F              Tin     5.403353   
+599     5269.668039                    D              Tin    11.000000   
+579     5686.673981                    D         Platinum     5.000000   
+752     4393.399148                  NaN           Silver     7.000000   
+130     4595.788755                    A              Tin     0.000000   
+316     5334.035862                    F           Silver     7.164698   
+136     5893.712895                    D              Tin     0.000000   
+646     5450.050313                    F           Silver     1.000000   
+53      5025.678960                    C              Tin    10.000000   
+726     5964.397016                    C             Gold     5.000000   
+272     5246.663167                    D           Silver     5.969841   
+55      4719.746708                    D           Silver    12.000000   
+222     5626.898114                    A         Platinum     5.722784   
+188     4557.108674                    E           Silver     2.000000   
+61      4109.792883                    E           Silver     3.000000   
+439     5471.522698                    D             Gold     9.000000   
+636     4306.858537                    D           Silver     7.000000   
+558     4689.679709                    F           Silver     3.000000   
+310     5423.192706                    A         Platinum    10.000000   
+649     5890.883167                    B             Gold     3.000000   
+297     5975.952883                    F           Silver     4.000000   
+526     5175.771633                    D           Silver    11.000000   
+348     5336.910575                    C             Gold     1.000000   
+710     5409.705338                    D             Gold    11.000000   
+161     4101.112488                    B             Gold    12.000000   
+241     4292.243246                    B              Tin     5.963592   
+723     4645.265129                    A              Tin     4.000000   
+46      5664.306877                    F              Tin     0.000000   
+466     5666.797433                    B           Silver     2.000000   
+253     5687.031217                    E             Gold     5.668987   
+238     5432.358257                    C           Silver     3.000000   
+
+     Last6MVsit  Last12MVisit  ...  SelfAppraisalQ1  SelfAppraisalQ2  \
+760          11            15  ...                7                5   
+643          11            19  ...                3                0   
+577          13            21  ...                4                0   
+287           4            10  ...                0                6   
+30            6             9  ...                1                0   
+458          12            15  ...                6                3   
+610           5             5  ...                7                5   
+525           5            11  ...                4                9   
+670          16            16  ...                6                7   
+1            11            20  ...                3                6   
+542           3             3  ...                4                6   
+722          15            23  ...                5                7   
+599          14            14  ...                3                2   
+579          14            17  ...                2                1   
+752           8            16  ...                6                8   
+130           5            12  ...                7                5   
+316          15            23  ...                6                5   
+136           7            14  ...                4                9   
+646           7            11  ...                0                6   
+53           13            13  ...                3                3   
+726           9             9  ...                4                2   
+272           7            10  ...                2                1   
+55           13            14  ...                2                1   
+222           8            13  ...                2                5   
+188           8             9  ...                2                6   
+61            6            13  ...                1                3   
+439          16            23  ...                2                8   
+636          13            19  ...                9                6   
+558           8             9  ...                3                0   
+310          11            16  ...                7                8   
+649           4             5  ...                0                9   
+297           7            16  ...                2                1   
+526          15            19  ...                7                5   
+348           6             9  ...                9                7   
+710          16            25  ...                2                7   
+161          20            28  ...                6                5   
+241          12            16  ...                6                5   
+723           7             8  ...                7                5   
+46            8            16  ...                8                1   
+466           6             8  ...                7                0   
+253          10            19  ...                4                9   
+238           8            16  ...                9                2   
+
+     SelfAppraisalQ3  SelfAppraisalQ4 SelfAppraisalQ5  SelfAppraisalQ6  \
+760                4                5               4                4   
+643                5                1               3                2   
+577                1                7               0                3   
+287                5                6               4                9   
+30                 0                1               9                8   
+458                5                0               1                8   
+610                3                3               5                1   
+525                9                3               9                1   
+670                4                4               1                2   
+1                  3                6               7                1   
+542                8                7               8                0   
+722                5                4               5                0   
+599                0                0               6                8   
+579                5                6               8                9   
+752                6                1               0                1   
+130                5                7               8                6   
+316                3                3               4                9   
+136                1                3               6                8   
+646                1                3               1                4   
+53                 5                2               5                0   
+726                9                5               6                8   
+272                1                1               6                8   
+55                 3                2               0                1   
+222                3                6               5                1   
+188                8                6               5                9   
+61                 6                0               7                8   
+439                5                8               7                4   
+636                7                8               5                4   
+558                7                6               1                8   
+310                7                6               9                1   
+649                6                4               8                5   
+297                8                6               7                4   
+526                0                0               6                0   
+348                6                1               0                0   
+710                8                6               6                4   
+161                9                8               3                5   
+241                6                2               8                4   
+723                0                4               2                5   
+46                 4                5               8                3   
+466                6                0               9                3   
+253                2                0               4                0   
+238                9                4               0                1   
+
+     FeedbackLastYear  FeedbackThisYear  SupplierValueCategory  \
+760                 5                 7             High Value   
+643                 7                 5             High Value   
+577                 6                 5              Low Value   
+287                 6                 5              Low Value   
+30                  5                 4              Low Value   
+458                 5                 7              Low Value   
+610                 4                 5             High Value   
+525                 4                 5             High Value   
+670                 5                 6              Low Value   
+1                   5                 7              Mid Value   
+542                 6                 5              Low Value   
+722                 4                 7             High Value   
+599                 5                 7             High Value   
+579                 7                 6              Low Value   
+752                 4                 7              Low Value   
+130                 5                 6              Low Value   
+316                 6                 7             High Value   
+136                 5                 7             High Value   
+646                 5                 5             High Value   
+53                  4                 6              Mid Value   
+726                 5                 6              Mid Value   
+272                 4                 7             High Value   
+55                  5                 7              Low Value   
+222                 4                 4             High Value   
+188                 6                 4              Low Value   
+61                  4                 7             High Value   
+439                 5                 7              Mid Value   
+636                 6                 5             High Value   
+558                 6                 5             High Value   
+310                 5                 5             High Value   
+649                 5                 6              Mid Value   
+297                 5                 5             High Value   
+526                 5                 5              Low Value   
+348                 7                 7             High Value   
+710                 6                 6             High Value   
+161                 5                 4              Low Value   
+241                 5                 7             High Value   
+723                 4                 7             High Value   
+46                  6                 6              Mid Value   
+466                 6                 7              Low Value   
+253                 7                 5             High Value   
+238                 5                 6             High Value   
+
+     IsSupplierListedComp  
+760                     N  
+643                     Y  
+577                     Y  
+287                     N  
+30                      Y  
+458                     N  
+610                     N  
+525                     Y  
+670                     N  
+1                       Y  
+542                     N  
+722                     N  
+599                     Y  
+579                     N  
+752                     N  
+130                     N  
+316                     N  
+136                     N  
+646                     N  
+53                      Y  
+726                     Y  
+272                     Y  
+55                      N  
+222                     N  
+188                     N  
+61                      N  
+439                     Y  
+636                     Y  
+558                     N  
+310                     N  
+649                     Y  
+297                     Y  
+526                     Y  
+348                     Y  
+710                     Y  
+161                     N  
+241                     N  
+723                     N  
+46                      N  
+466                     N  
+253                     N  
+238                     Y  
+
+[42 rows x 25 columns]
+
+--- Code Output Cell 22 ---
+
+
+--- PerformInd = [0,1] --- Count: 13
+
+     PerformInd          id  FinancialHealthScore  SupplierAssociationYears  \
+138           0  1000000165                  10.0                      55.0   
+893           1  1000000165                  13.0                      20.0   
+915           1  1000000334                   8.0                      33.0   
+393           0  1000000334                  10.0                      51.0   
+667           0  1000000398                   3.0                       NaN   
+797           1  1000000398                   9.0                      25.0   
+296           0  1000000529                  10.0                       NaN   
+819           1  1000000529                   7.0                      20.0   
+313           0  1000001265                   6.0                      50.0   
+778           1  1000001265                   8.0                      17.0   
+831           1  1000001993                  14.0                      44.0   
+510           0  1000001993                   9.0                      16.0   
+740           0  1000003837                   9.0                       NaN   
+793           1  1000003837                   7.0                      18.0   
+873           1  1000006876                  13.0                      57.0   
+765           0  1000006876                   6.0                      28.0   
+823           1  1000007755                   3.0                      26.0   
+326           0  1000007755                   6.0                      30.0   
+754           0  1000008076                  10.0                      30.0   
+806           1  1000008076                  13.0                      20.0   
+876           1  1000008152                  10.0                      17.0   
+10            0  1000008152                   4.0                      28.0   
+826           1  1000008734                   9.0                      23.0   
+358           0  1000008734                   6.0                      32.0   
+652           0  1000009689                   7.0                      27.0   
+781           1  1000009689                   7.0                      25.0   
+
+     SupplierIncome SupplierLocationCode SupplierCategory  Last3MVisit  \
+138     4150.500186                    F             Gold     4.000000   
+893     4076.189816                    D             Gold    10.000000   
+915     4060.270208                    C              Tin    12.000000   
+393     4528.183999                    B             Gold     6.778821   
+667     5447.791632                    B           Silver     9.000000   
+797     4688.699734                    F              Tin     2.000000   
+296     5482.323970                    C           Silver     5.000000   
+819     4323.978977                    F              Tin     2.000000   
+313     5808.587977                  NaN             Gold     5.000000   
+778     4710.020291                    F              Tin    12.000000   
+831     5820.081681                    F           Silver     9.000000   
+510     5026.233857                    F           Silver     9.000000   
+740     4992.994331                    B             Gold     4.000000   
+793     5421.206990                    C              Tin    13.000000   
+873     4580.966020                    C           Silver     7.000000   
+765     4408.828852                    C             Gold    13.000000   
+823     4391.409670                    C           Silver     8.000000   
+326     4248.194631                    C             Gold     7.000000   
+754     5900.272541                    D           Silver     2.000000   
+806     5019.263166                    F           Silver     9.000000   
+876     5058.265979                    F           Silver    12.000000   
+10      5266.860834                    D              Tin    14.000000   
+826     5317.407730                    F              Tin     3.000000   
+358     4516.080843                    D              Tin     3.000000   
+652     5141.991246                    A              Tin     9.000000   
+781     4892.414255                    E              Tin    10.000000   
+
+     Last6MVsit  Last12MVisit  ...  SelfAppraisalQ1  SelfAppraisalQ2  \
+138           8             9  ...                7                2   
+893          18            24  ...                6                3   
+915          21            24  ...                8                9   
+393          11            17  ...                5                6   
+667          14            20  ...                0                3   
+797           4             7  ...                3                2   
+296          14            16  ...                9                8   
+819           5             9  ...                4                4   
+313           7            10  ...                9                9   
+778          14            21  ...                8                6   
+831           9            11  ...                9                4   
+510          18            19  ...                7                5   
+740           4             6  ...                8                1   
+793          14            15  ...                8                4   
+873           7            14  ...                3                4   
+765          17            17  ...                0                1   
+823          15            18  ...                4                5   
+326          14            19  ...                5                6   
+754           9            11  ...                9                0   
+806          16            23  ...                6                8   
+876          12            17  ...                8                7   
+10           18            21  ...                8                0   
+826          10            14  ...                9                4   
+358           8            15  ...                7                6   
+652          17            24  ...                0                7   
+781          13            13  ...                4                6   
+
+     SelfAppraisalQ3  SelfAppraisalQ4 SelfAppraisalQ5  SelfAppraisalQ6  \
+138                2                8               0                9   
+893                3                3               1                9   
+915                9                4               3                8   
+393                0                9               3                1   
+667                1                6               6                8   
+797                2                9               6                7   
+296                9                2               1                2   
+819                3                0               9                6   
+313                4                3               2                9   
+778                6                1               6                3   
+831                2                3               8                4   
+510                9                4               0                7   
+740                3                9               9                5   
+793                2                1               6                7   
+873                9                5               9                8   
+765                2                0               3                9   
+823                5                7               1                5   
+326                5                6               7                2   
+754                9                5               7                0   
+806                7                3               9                3   
+876                7                5               2                0   
+10                 4                6               0                4   
+826                4                3               3                8   
+358                8                8               6                7   
+652                7                0               5                5   
+781                0                9               5                2   
+
+     FeedbackLastYear  FeedbackThisYear  SupplierValueCategory  \
+138                 7                 4              Mid Value   
+893                 6                 6             High Value   
+915                 5                 5             High Value   
+393                 5                 4             High Value   
+667                 6                 5              Mid Value   
+797                 7                 5             High Value   
+296                 7                 6              Mid Value   
+819                 4                 6             High Value   
+313                 6                 7              Mid Value   
+778                 5                 7             High Value   
+831                 6                 5              Mid Value   
+510                 5                 4             High Value   
+740                 5                 6             High Value   
+793                 7                 6             High Value   
+873                 4                 4             High Value   
+765                 5                 5              Low Value   
+823                 4                 5             High Value   
+326                 5                 5             High Value   
+754                 6                 7              Low Value   
+806                 5                 7             High Value   
+876                 6                 5             High Value   
+10                  7                 7              Mid Value   
+826                 4                 5             High Value   
+358                 4                 5              Mid Value   
+652                 6                 5              Mid Value   
+781                 5                 6             High Value   
+
+     IsSupplierListedComp  
+138                     N  
+893                     Y  
+915                     N  
+393                     N  
+667                     N  
+797                     Y  
+296                     N  
+819                     N  
+313                     N  
+778                     Y  
+831                     Y  
+510                     N  
+740                     N  
+793                     N  
+873                     Y  
+765                     N  
+823                     N  
+326                     N  
+754                     N  
+806                     N  
+876                     N  
+10                      N  
+826                     Y  
+358                     N  
+652                     N  
+781                     Y  
+
+[26 rows x 25 columns]
+
+--- Code Output Cell 23 ---
+
+
+--- PerformInd = [1,1] --- Count: 4
+
+     PerformInd          id  FinancialHealthScore  SupplierAssociationYears  \
+891           1  1000003012                  12.0                      23.0   
+898           1  1000003012                  10.0                      27.0   
+900           1  1000003116                   8.0                      49.0   
+940           1  1000003116                   7.0                      29.0   
+887           1  1000003897                  11.0                      22.0   
+953           1  1000003897                  17.0                       NaN   
+846           1  1000008923                  10.0                      21.0   
+848           1  1000008923                  12.0                      21.0   
+
+     SupplierIncome SupplierLocationCode SupplierCategory  Last3MVisit  \
+891     4980.106181                  NaN           Silver    12.000000   
+898     5380.999361                    B           Silver    12.000000   
+900     4710.029400                    C             Gold    13.000000   
+940     5578.553708                    B             Gold     0.000000   
+887     5329.178507                    B              Tin    14.000000   
+953    12525.905161                    D           Silver    10.198859   
+846     4181.983935                    A           Silver     0.000000   
+848     4342.453219                    D              Tin     2.000000   
+
+     Last6MVsit  Last12MVisit  ...  SelfAppraisalQ1  SelfAppraisalQ2  \
+891          21            23  ...                8                1   
+898          13            14  ...                5                8   
+900          14            14  ...                5                8   
+940           5             7  ...                1                0   
+887          22            22  ...                8                1   
+953          10            13  ...                6                2   
+846           3             7  ...                8                0   
+848           9            10  ...                3                2   
+
+     SelfAppraisalQ3  SelfAppraisalQ4 SelfAppraisalQ5  SelfAppraisalQ6  \
+891                3                6               7                0   
+898                5                4               7                3   
+900                1                0               6                2   
+940                3                7               9                8   
+887                8                5               6                3   
+953                5                0               9                6   
+846                7                6               4                1   
+848                5                6               2                0   
+
+     FeedbackLastYear  FeedbackThisYear  SupplierValueCategory  \
+891                 4                 6              Mid Value   
+898                 5                 6              Low Value   
+900                 7                 5             High Value   
+940                 6                 4             High Value   
+887                 7                 6             High Value   
+953                 4                 7             High Value   
+846                 6                 7              Mid Value   
+848                 5                 5             High Value   
+
+     IsSupplierListedComp  
+891                     Y  
+898                     N  
+900                     Y  
+940                     N  
+887                     Y  
+953                     Y  
+846                     N  
+848                     Y  
+
+[8 rows x 25 columns]
+
+--- Code Output Cell 24 ---
+
+Final shape: (984, 24)
+
+
+--- Markdown Cell 25 ---
+
+## 3  FinancialHealthScore column Check 
+    In DD: 
+    FinancialHealthScore	Num	Financial Health Indicator , internally derived measure , 1 to 30 , 30 is best
+
+
+--- Code Output Cell 26 ---
+
+dtype       : float64
+Non-Null    : 944
+Null        : 40
+Unique Count: 23
+Unique Vals : [ 7.  3.  5. 12. 16.  4. 10.  8.  6. 11. nan 14.  2.  9. 13.]
+
+count    944.000000
+mean       8.403602
+std        3.294204
+min        1.000000
+25%        6.000000
+50%        8.000000
+75%       10.000000
+max       30.000000
+Name: FinancialHealthScore, dtype: float64
+
+
+--- Code Output Cell 27 ---
+
+Value counts (sorted):
+FinancialHealthScore
+1.0       1
+2.0      14
+3.0      25
+4.0      36
+5.0      91
+6.0     107
+7.0     135
+8.0     119
+9.0      92
+10.0    107
+11.0     76
+12.0     57
+13.0     28
+14.0     18
+15.0     18
+16.0      4
+17.0      6
+18.0      2
+19.0      1
+20.0      1
+21.0      2
+22.0      2
+30.0      2
+Name: count, dtype: int64
+
+
+--- Code Output Cell 28 ---
+
+Rows where FinancialHealthScore = 30:
+     FinancialHealthScore  PerformInd  SupplierIncome
+839                  30.0           1    12107.599945
+928                  30.0           1    10079.712146
+count      984.000000
+mean      5064.203652
+std        883.118798
+min       4001.075305
+25%       4473.168092
+50%       5018.950477
+75%       5518.296777
+max      12745.647560
+Name: SupplierIncome, dtype: float64
+
+
+--- Code Output Cell 29 ---
+
+<Figure size 1200x400 with 1 Axes>
+
+--- Code Output Cell 30 ---
+
+Out of range count: 0
+
+
+--- Code Output Cell 31 ---
+
+Correlation with PerformInd (before imputation):
+PerformInd                  1.000000
+FinancialHealthScore        0.264740
+SupplierIncome              0.141536
+Last3MVisit                 0.093388
+SelfAppraisalQ6             0.055964
+SelfAppraisalQ2             0.039777
+SelfAppraisalQ4             0.034391
+Last12MVisit                0.031401
+SelfAppraisalQ5             0.031282
+Last6MVsit                  0.027617
+SupplierVisits12M           0.012942
+SelfAppraisalQ1             0.005976
+FeedbackThisYear           -0.004446
+LAST36MVISIT               -0.005451
+SupplierVisit24M           -0.013053
+SupplierVist6M             -0.037968
+SelfAppraisalQ3            -0.050050
+FeedbackLastYear           -0.078192
+SupplierAssociationYears   -0.418411
+Name: PerformInd, dtype: float64
+
+
+--- Code Output Cell 32 ---
+
+Group wise median before imputation:
+PerformInd
+0    8.0
+1    9.0
+Name: FinancialHealthScore, dtype: float64
+
+Nulls after imputation: 0
+
+
+--- Code Output Cell 33 ---
+
+dtype: int64
+Sample: [7, 3, 5, 12, 16]
+
+
+--- Code Output Cell 34 ---
+
+dtype       : int64
+Non-Null    : 984
+Null        : 0
+Unique Count: 23
+Unique Vals : [ 7  3  5 12 16  4 10  8  6 11 14  2  9 13 15]
+
+count    984.000000
+mean       8.394309
+std        3.227711
+min        1.000000
+25%        6.000000
+50%        8.000000
+75%       10.000000
+max       30.000000
+Name: FinancialHealthScore, dtype: float64
+
+
+--- Code Output Cell 35 ---
+
+(984, 24)
+
+==================================================
+Notebook: 2_clean.ipynb
+==================================================
+
+
+--- Code Output Cell 3 ---
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 984 entries, 0 to 983
+Data columns (total 24 columns):
+ #   Column                    Non-Null Count  Dtype  
+---  ------                    --------------  -----  
+ 0   PerformInd                984 non-null    int64  
+ 1   FinancialHealthScore      984 non-null    int64  
+ 2   SupplierAssociationYears  902 non-null    float64
+ 3   SupplierIncome            984 non-null    float64
+ 4   SupplierLocationCode      949 non-null    object 
+ 5   SupplierCategory          984 non-null    object 
+ 6   Last3MVisit               984 non-null    float64
+ 7   Last6MVsit                984 non-null    int64  
+ 8   Last12MVisit              984 non-null    int64  
+ 9   LAST36MVISIT              984 non-null    int64  
+ 10  SupplierVist6M            984 non-null    int64  
+ 11  SupplierVisits12M         984 non-null    int64  
+ 12  SupplierVisit24M          984 non-null    int64  
+ 13  Supplier_Distance         984 non-null    object 
+ 14  SelfAppraisalQ1           984 non-null    int64  
+ 15  SelfAppraisalQ2           984 non-null    int64  
+ 16  SelfAppraisalQ3           984 non-null    int64  
+ 17  SelfAppraisalQ4           984 non-null    int64  
+ 18  SelfAppraisalQ5           984 non-null    int64  
+ 19  SelfAppraisalQ6           984 non-null    int64  
+ 20  FeedbackLastYear          984 non-null    int64  
+ 21  FeedbackThisYear          984 non-null    int64  
+ 22  SupplierValueCategory     984 non-null    object 
+ 23  IsSupplierListedComp      984 non-null    object 
+dtypes: float64(3), int64(16), object(5)
+memory usage: 184.6+ KB
+
+
+--- Code Output Cell 4 ---
+
+                          count unique         top freq         mean  \
+PerformInd                984.0    NaN         NaN  NaN     0.214431   
+FinancialHealthScore      984.0    NaN         NaN  NaN     8.394309   
+SupplierAssociationYears  902.0    NaN         NaN  NaN    39.424612   
+SupplierIncome            984.0    NaN         NaN  NaN  5064.203652   
+SupplierLocationCode        949      7           D  205          NaN   
+SupplierCategory            984      4      Silver  371          NaN   
+Last3MVisit               984.0    NaN         NaN  NaN     7.069338   
+Last6MVsit                984.0    NaN         NaN  NaN    11.486789   
+Last12MVisit              984.0    NaN         NaN  NaN    15.832317   
+LAST36MVISIT              984.0    NaN         NaN  NaN    25.396341   
+SupplierVist6M            984.0    NaN         NaN  NaN     1.956301   
+SupplierVisits12M         984.0    NaN         NaN  NaN     5.412602   
+SupplierVisit24M          984.0    NaN         NaN  NaN      9.42378   
+Supplier_Distance           984      3           C  496          NaN   
+SelfAppraisalQ1           984.0    NaN         NaN  NaN     4.493902   
+SelfAppraisalQ2           984.0    NaN         NaN  NaN     4.619919   
+SelfAppraisalQ3           984.0    NaN         NaN  NaN     4.445122   
+SelfAppraisalQ4           984.0    NaN         NaN  NaN     4.403455   
+SelfAppraisalQ5           984.0    NaN         NaN  NaN     4.458333   
+SelfAppraisalQ6           984.0    NaN         NaN  NaN     4.528455   
+FeedbackLastYear          984.0    NaN         NaN  NaN     5.435976   
+FeedbackThisYear          984.0    NaN         NaN  NaN     5.482724   
+SupplierValueCategory       984      3  High Value  541          NaN   
+IsSupplierListedComp        984      2           N  629          NaN   
+
+                                 std          min          25%          50%  \
+PerformInd                  0.410636          0.0          0.0          0.0   
+FinancialHealthScore        3.227711          1.0          6.0          8.0   
+SupplierAssociationYears   13.319616          5.0         30.0         40.0   
+SupplierIncome            883.118798  4001.075305  4473.168092  5018.950477   
+SupplierLocationCode             NaN          NaN          NaN          NaN   
+SupplierCategory                 NaN          NaN          NaN          NaN   
+Last3MVisit                 4.197356          0.0          4.0          7.0   
+Last6MVsit                  5.138947          0.0          8.0         12.0   
+Last12MVisit                6.104993          1.0         12.0         16.0   
+LAST36MVISIT                8.465322          3.0         19.0         25.0   
+SupplierVist6M              1.421074          0.0          1.0          2.0   
+SupplierVisits12M           2.668623          0.0          4.0          5.0   
+SupplierVisit24M            3.685263          0.0          7.0          9.0   
+Supplier_Distance                NaN          NaN          NaN          NaN   
+SelfAppraisalQ1             2.813274          0.0          2.0          5.0   
+SelfAppraisalQ2             2.877253          0.0          2.0          5.0   
+SelfAppraisalQ3             2.817443          0.0          2.0          4.0   
+SelfAppraisalQ4             2.872118          0.0          2.0          4.0   
+SelfAppraisalQ5             2.874148          0.0          2.0          4.0   
+SelfAppraisalQ6             2.899329          0.0          2.0          5.0   
+FeedbackLastYear            1.045246          4.0          5.0          5.0   
+FeedbackThisYear            1.033373          4.0          5.0          5.0   
+SupplierValueCategory            NaN          NaN          NaN          NaN   
+IsSupplierListedComp             NaN          NaN          NaN          NaN   
+
+                                  75%          max  
+PerformInd                        0.0          1.0  
+FinancialHealthScore             10.0         30.0  
+SupplierAssociationYears         50.0         64.0  
+SupplierIncome            5518.296777  12745.64756  
+SupplierLocationCode              NaN          NaN  
+SupplierCategory                  NaN          NaN  
+Last3MVisit                      11.0    17.083043  
+Last6MVsit                       15.0         23.0  
+Last12MVisit                     20.0         31.0  
+LAST36MVISIT                    31.25         49.0  
+SupplierVist6M                    3.0          4.0  
+SupplierVisits12M                 7.0         11.0  
+SupplierVisit24M                 12.0         19.0  
+Supplier_Distance                 NaN          NaN  
+SelfAppraisalQ1                   7.0          9.0  
+SelfAppraisalQ2                   7.0          9.0  
+SelfAppraisalQ3                   7.0          9.0  
+SelfAppraisalQ4                   7.0          9.0  
+SelfAppraisalQ5                   7.0          9.0  
+SelfAppraisalQ6                   7.0          9.0  
+FeedbackLastYear                  6.0          7.0  
+FeedbackThisYear                  6.0          7.0  
+SupplierValueCategory             NaN          NaN  
+IsSupplierListedComp              NaN          NaN  
+
+--- Code Output Cell 5 ---
+
+                    Variable  Type  \
+0                 PerformInd   Num   
+1                         id  Char   
+2       FinancialHealthScore   Num   
+3   SupplierAssociationYears   Num   
+4             SupplierIncome   Num   
+5       SupplierLocationCode  Char   
+6           SupplierCategory  Char   
+7                Last3MVisit   Num   
+8                 Last6MVsit   Num   
+9               Last12MVisit   Num   
+10              LAST36MVISIT   Num   
+11            SupplierVist6M   Num   
+12         SupplierVisits12M   Num   
+13          SupplierVisit24M   Num   
+14         Supplier_Distance  Char   
+15           SelfAppraisalQ1   Num   
+16           SelfAppraisalQ2   Num   
+17           SelfAppraisalQ3   Num   
+18           SelfAppraisalQ4   Num   
+19           SelfAppraisalQ5   Num   
+20           SelfAppraisalQ6   Num   
+21          FeedbackLastYear   Num   
+22          FeedbackThisYear   Num   
+23     SupplierValueCategory  Char   
+24      IsSupplierListedComp  Char   
+
+                                          Description  
+0   Post Change Management Performance — 1 = Excep...  
+1                         Supplier ID in the database  
+2   Financial Health Indicator, internally derived...  
+3     Number of years of association with the company  
+4               Income of supplier for a given period  
+5   Internal location-advantage-based coding — A, ...  
+6      Supplier categorization based on an old method  
+7   Visits by company's supplier relationship mana...  
+8   Visits by company's supplier relationship mana...  
+9   Visits by company's supplier relationship mana...  
+10  Visits by company's supplier relationship mana...  
+11  Owner of supplier company visits to the organi...  
+12  Owner of supplier company visits to the organi...  
+13  Owner of supplier company visits to the organi...  
+14  Proximity-based distance category — Close, Mid...  
+15  Self-Appraisal: Meeting delivery deadlines — S...  
+16  Self-Appraisal: Meeting order quantities — Sca...  
+17  Self-Appraisal: Meeting quality criterions — S...  
+18  Self-Appraisal: Meeting inspection criterions ...  
+19  Self-Appraisal: Meeting environment criterions...  
+20  Self-Appraisal: Meeting agility & adaptability...  
+21  Supplier feedback of the org (Last Year) — Sca...  
+22  Supplier feedback of the org (This Year) — Sca...  
+23  Supplier value to the organization — High, Mid...  
+24       Is supplier listed in stock market? — Y or N  
+
+--- Markdown Cell 6 ---
+
+## Column 3: SupplierAssociationYears
+
+--- Code Output Cell 7 ---
+
+Column: SupplierAssociationYears
+----------------------------------------
+Total rows     : 984
+Non-null count : 902
+Missing count  : 82
+Missing %      : 8.33%
+
+Data type      : float64
+
+Basic Stats:
+count    902.000000
+mean      39.424612
+std       13.319616
+min        5.000000
+25%       30.000000
+50%       40.000000
+75%       50.000000
+max       64.000000
+Name: SupplierAssociationYears, dtype: float64
+
+
+--- Code Output Cell 8 ---
+
+=== Missing Value Pattern ===
+Total Missing: 82
+Missing %    : 8.33%
+
+Missing rows mein PerformInd distribution:
+PerformInd
+0    63
+1    19
+Name: count, dtype: int64
+PerformInd
+0    76.83
+1    23.17
+Name: proportion, dtype: float64
+
+
+--- Code Output Cell 9 ---
+
+=== Stats by PerformInd ===
+            count   mean    std  min   25%   50%    75%   max
+PerformInd                                                   
+0           710.0  42.32  11.78  5.0  34.0  43.0  51.00  64.0
+1           192.0  28.71  13.23  5.0  20.0  25.0  36.25  63.0
+
+Median by group:
+PerformInd
+0    43.0
+1    25.0
+Name: SupplierAssociationYears, dtype: float64
+
+
+--- Code Output Cell 10 ---
+
+=== Correlation with SupplierAssociationYears ===
+SupplierAssociationYears    1.000000
+SupplierVist6M              0.058471
+FeedbackLastYear            0.052616
+SupplierVisits12M           0.045643
+SupplierVisit24M            0.042684
+SelfAppraisalQ3             0.039602
+SelfAppraisalQ2             0.037468
+SelfAppraisalQ6             0.028304
+SelfAppraisalQ4             0.008499
+FeedbackThisYear           -0.005403
+Last12MVisit               -0.010574
+SelfAppraisalQ1            -0.017354
+LAST36MVISIT               -0.020837
+SelfAppraisalQ5            -0.021353
+Last6MVsit                 -0.039427
+Last3MVisit                -0.079134
+SupplierIncome             -0.084141
+FinancialHealthScore       -0.131161
+PerformInd                 -0.418411
+Name: SupplierAssociationYears, dtype: float64
+
+
+--- Code Output Cell 11 ---
+
+Missing after imputation: 0
+Dtype: int64
+count    984.000000
+mean      39.375000
+std       12.940297
+min        5.000000
+25%       30.000000
+50%       41.000000
+75%       49.000000
+max       64.000000
+Name: SupplierAssociationYears, dtype: float64
+
+
+--- Markdown Cell 12 ---
+
+## 4: SupplierIncome
+
+--- Code Output Cell 13 ---
+
+Column: SupplierIncome
+----------------------------------------
+Total rows      : 984
+Non-null count  : 984
+Missing count   : 0
+Missing %       : 0.00%
+
+Data type       : float64
+
+Basic Stats:
+count      984.000000
+mean      5064.203652
+std        883.118798
+min       4001.075305
+25%       4473.168092
+50%       5018.950477
+75%       5518.296777
+max      12745.647560
+Name: SupplierIncome, dtype: float64
+
+
+--- Code Output Cell 14 ---
+
+=== Outlier Check ===
+Q1       : 4473.168091615662
+Q3       : 5518.29677738715
+IQR      : 1045.1286857714877
+Lower bound : 2905.4750629584305
+Upper bound : 7085.989806044381
+Outlier count: 11 (1.12%)
+
+
+--- Code Output Cell 15 ---
+
+=== Stats by PerformInd ===
+            count     mean      std      min      25%      50%      75%  \
+PerformInd                                                                
+0           773.0  4998.93   586.08  4001.08  4463.44  5012.17  5508.99   
+1           211.0  5303.32  1521.45  4054.63  4489.37  5058.27  5578.43   
+
+                 max  
+PerformInd            
+0            5992.80  
+1           12745.65  
+
+Median by group:
+PerformInd
+0    5012.166481
+1    5058.265979
+Name: SupplierIncome, dtype: float64
+
+
+--- Code Output Cell 16 ---
+
+=== Negative Value Check ===
+Negative values: 0
+Zero values    : 0
+
+
+--- Code Output Cell 17 ---
+
+=== Correlation with SupplierIncome ===
+SupplierIncome              1.000000
+FinancialHealthScore        0.326300
+Last3MVisit                 0.155933
+PerformInd                  0.141536
+SelfAppraisalQ4             0.027711
+SelfAppraisalQ5             0.007267
+SelfAppraisalQ6             0.003587
+SupplierVisits12M           0.002419
+SupplierVist6M             -0.005394
+Last6MVsit                 -0.006079
+SelfAppraisalQ2            -0.007310
+FeedbackThisYear           -0.015809
+SelfAppraisalQ3            -0.017788
+Last12MVisit               -0.020099
+SelfAppraisalQ1            -0.021435
+FeedbackLastYear           -0.027475
+SupplierVisit24M           -0.033414
+LAST36MVISIT               -0.033908
+SupplierAssociationYears   -0.090811
+Name: SupplierIncome, dtype: float64
+
+
+--- Code Output Cell 18 ---
+
+Missing after all steps: 0
+count      984.000000
+mean      5063.702236
+std        883.102604
+min       4001.000000
+25%       4472.500000
+50%       5018.500000
+75%       5517.500000
+max      12745.000000
+Name: SupplierIncome, dtype: float64
+
+
+--- Code Output Cell 19 ---
+
+After capping:
+count     984.000000
+mean     5017.537488
+std       621.056356
+min      4001.000000
+25%      4472.500000
+50%      5018.500000
+75%      5517.500000
+max      7085.989806
+Name: SupplierIncome, dtype: float64
+
+
+--- Markdown Cell 20 ---
+
+## Column 5: SupplierLocationCode
+
+--- Code Output Cell 21 ---
+
+Column: SupplierLocationCode
+----------------------------------------
+Total rows     : 984
+Non-null count : 949
+Missing count  : 35
+Missing %      : 3.56%
+
+Data type      : object
+
+Basic Stats:
+count     949
+unique      7
+top         D
+freq      205
+Name: SupplierLocationCode, dtype: object
+
+
+--- Code Output Cell 22 ---
+
+SupplierLocationCode
+D      205
+B      190
+C      188
+F      169
+E      109
+A       84
+NaN     35
+U        4
+Name: count, dtype: int64
+
+np.int64(984)
+
+--- Code Output Cell 23 ---
+
+Whitespace wali rows: 35
+
+
+--- Code Output Cell 24 ---
+
+    SupplierLocationCode  PerformInd
+129                    U           0
+291                    U           0
+669                    U           0
+922                    U           1
+
+
+--- Code Output Cell 25 ---
+
+NaN count: 35
+PerformInd
+0    27
+1     8
+Name: count, dtype: int64
+
+
+--- Code Output Cell 26 ---
+
+=== Missing + U rows ka PerformInd distribution ===
+Total problem rows : 39  (NaN=35, U=4)
+
+PerformInd distribution:
+PerformInd
+0    30
+1     9
+Name: count, dtype: int64
+PerformInd
+0    76.92
+1    23.08
+Name: proportion, dtype: float64
+
+=== Valid rows ka PerformInd distribution (baseline) ===
+PerformInd
+0    743
+1    202
+Name: count, dtype: int64
+PerformInd
+0    78.62
+1    21.38
+Name: proportion, dtype: float64
+
+=== Kya missing rows kisi specific location pe concentrate hain? ===
+SupplierLocationCode
+D    205
+B    190
+C    188
+F    169
+E    109
+A     84
+Name: count, dtype: int64
+
+
+--- Code Output Cell 27 ---
+
+NaN after U replacement: 39
+Mode used: D
+
+Missing after imputation: 0
+SupplierLocationCode
+D    244
+B    190
+C    188
+F    169
+E    109
+A     84
+Name: count, dtype: int64
+
+
+--- Markdown Cell 28 ---
+
+## Column 6: SupplierCategory
+
+--- Code Output Cell 29 ---
+
+Column: SupplierCategory
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : object
+
+Basic Stats:
+count        984
+unique         4
+top       Silver
+freq         371
+Name: SupplierCategory, dtype: object
+
+Unique values + count:
+SupplierCategory
+Silver      371
+Gold        303
+Tin         271
+Platinum     39
+Name: count, dtype: int64
+
+
+--- Code Output Cell 30 ---
+
+Whitespace wali rows: 0
+
+Case variations check:
+SupplierCategory
+silver      371
+gold        303
+tin         271
+platinum     39
+Name: count, dtype: int64
+
+
+--- Markdown Cell 31 ---
+
+## Last3MVisit, Last6MVsit, Last12MVisit, LAST36MVISIT
+
+--- Code Output Cell 32 ---
+
+Column: Last3MVisit
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : float64
+
+Basic Stats:
+count    984.000000
+mean       7.069338
+std        4.197356
+min        0.000000
+25%        4.000000
+50%        7.000000
+75%       11.000000
+max       17.083043
+Name: Last3MVisit, dtype: float64
+
+
+--- Code Output Cell 33 ---
+
+Non-integer rows: 129
+[ 7.41536047  6.79600312  5.01805697  5.3498238   6.07979135  5.3206396
+  6.71970027  6.00574468  6.17639672  7.14835229  6.48154808  6.00473173
+  6.83872924  7.58391982  5.48928598  6.60943879  7.75258482  6.38321767
+  7.47738062  6.82656688  6.54474612  7.75717225  5.15117474  6.75454316
+  7.05663032  7.24207074  7.49718245  7.21496381  5.00967484  7.34995458
+  5.82213004  7.68279912  6.60123043  5.72278394  7.97958461  5.57307183
+  5.96359185  6.73765466  6.87856001  6.49175498  5.61043528  5.66898695
+  5.87177488  7.69431821  5.96984148  6.82598532  6.60270294  5.73022105
+  7.03474447  5.96052636  7.16469794  6.46651004  7.14151221  7.99098369
+  5.72437086  6.29786209  7.62441638  7.15736185  5.79458346  6.77882052
+  5.21680195  6.70235411  6.07277485  7.90802181  5.28163328  7.46529373
+  5.76283086  7.10905488  5.35928755  5.18499216  5.09092031  7.20093304
+  7.96576057  6.76639697  6.91499525  6.70676033  6.81175575  6.84238032
+  5.00528447  5.77015228  6.13935603  5.66033874  5.85406671  5.9985409
+  6.3272794   7.41760257  7.31734198  6.64051075  6.55264331  7.48388901
+  7.65086188  6.71306987  7.95410194  6.43348505  7.10506018  5.61299481
+  7.58178097  7.89019138  7.22705771  5.59434294  7.55355373  5.91097242
+  6.91960895  7.20790683  5.40335281  5.84579558  6.32295983  7.51028062
+  7.16748023  5.77293993  6.93022258  5.91518564  7.3427625   7.05209184
+  5.95696874  7.6687247   6.58145107  5.3086216  10.55385447 13.97395199
+ 16.78579621 17.08304302 13.72995727 13.61337735 16.45116222 14.23819004
+ 16.04054955 10.19885878 16.27682774]
+
+
+--- Code Output Cell 34 ---
+
+dtype after fix : int64
+missing         : 0
+count    984.000000
+mean       7.072154
+std        4.198032
+min        0.000000
+25%        4.000000
+50%        7.000000
+75%       11.000000
+max       17.000000
+Name: Last3MVisit, dtype: float64
+
+
+--- Code Output Cell 35 ---
+
+Zero values    : 69
+
+
+--- Code Output Cell 36 ---
+
+Column: Last6MVsit
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean      11.486789
+std        5.138947
+min        0.000000
+25%        8.000000
+50%       12.000000
+75%       15.000000
+max       23.000000
+Name: Last6MVsit, dtype: float64
+
+
+--- Code Output Cell 37 ---
+
+['PerformInd', 'FinancialHealthScore', 'SupplierAssociationYears', 'SupplierIncome', 'SupplierLocationCode', 'SupplierCategory', 'Last3MVisit', 'Last6MVisit', 'Last12MVisit', 'LAST36MVISIT', 'SupplierVist6M', 'SupplierVisits12M', 'SupplierVisit24M', 'Supplier_Distance', 'SelfAppraisalQ1', 'SelfAppraisalQ2', 'SelfAppraisalQ3', 'SelfAppraisalQ4', 'SelfAppraisalQ5', 'SelfAppraisalQ6', 'FeedbackLastYear', 'FeedbackThisYear', 'SupplierValueCategory', 'IsSupplierListedComp']
+
+
+--- Code Output Cell 38 ---
+
+Negative values: 0
+Zero values    : 8
+
+
+--- Code Output Cell 39 ---
+
+Column: Last12MVisit
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean      15.832317
+std        6.104993
+min        1.000000
+25%       12.000000
+50%       16.000000
+75%       20.000000
+max       31.000000
+Name: Last12MVisit, dtype: float64
+
+
+--- Code Output Cell 40 ---
+
+'Last12MVisit'
+Negative values: 0
+Zero values    : 0
+
+
+--- Code Output Cell 41 ---
+
+Column: LAST36MVISIT
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean      25.396341
+std        8.465322
+min        3.000000
+25%       19.000000
+50%       25.000000
+75%       31.250000
+max       49.000000
+Name: LAST36MVISIT, dtype: float64
+
+
+--- Code Output Cell 42 ---
+
+'LAST36MVISIT'
+Negative values: 0
+Zero values    : 0
+
+
+--- Code Output Cell 43 ---
+
+['Last3MVisit', 'Last6MVisit', 'Last12MVisit', 'Last36MVisit']
+
+
+--- Markdown Cell 44 ---
+
+## Logical Voilation Between Visits
+
+--- Code Output Cell 45 ---
+
+3M > 6M   → violations: 25
+6M > 12M  → violations: 0
+12M > 36M → violations: 0
+
+
+--- Code Output Cell 46 ---
+
+     Last3MVisit  Last6MVisit  Last12MVisit  Last36MVisit
+11             7            4             4             8
+13             7            2             5            14
+170            7            3            10            19
+180            7            5            12            20
+227            8            5             8            21
+242            7            3            12            15
+244            7            6            15            15
+418            7            3             9            20
+436            5            4            13            19
+448            7            4             9            19
+482            8            7            11            27
+551            6            1             1             5
+601            7            3             3            19
+610            7            5             5            22
+621            8            5             8             9
+694            6            2             8            26
+733            6            2            11            13
+768            6            3             5            12
+775            7            1             9            27
+839           11           10            15            34
+845           14            6             9            24
+866           17            6             7            24
+871           14           13            16            26
+928           16            5             9            12
+983           16           11            11            19
+
+
+--- Code Output Cell 47 ---
+
+3M > 6M  violations after swap: 0
+6M > 12M violations after swap: 10
+
+
+--- Code Output Cell 48 ---
+
+All clean! Iterations: 2
+3M > 6M  : 0
+6M > 12M : 0
+12M > 36M: 0
+
+
+==================================================
+Notebook: 3_clean.ipynb
+==================================================
+
+
+--- Code Output Cell 3 ---
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 984 entries, 0 to 983
+Data columns (total 24 columns):
+ #   Column                    Non-Null Count  Dtype  
+---  ------                    --------------  -----  
+ 0   PerformInd                984 non-null    int64  
+ 1   FinancialHealthScore      984 non-null    int64  
+ 2   SupplierAssociationYears  984 non-null    int64  
+ 3   SupplierIncome            984 non-null    float64
+ 4   SupplierLocationCode      984 non-null    object 
+ 5   SupplierCategory          984 non-null    object 
+ 6   Last3MVisit               984 non-null    int64  
+ 7   Last6MVisit               984 non-null    int64  
+ 8   Last12MVisit              984 non-null    int64  
+ 9   Last36MVisit              984 non-null    int64  
+ 10  SupplierVist6M            984 non-null    int64  
+ 11  SupplierVisits12M         984 non-null    int64  
+ 12  SupplierVisit24M          984 non-null    int64  
+ 13  Supplier_Distance         984 non-null    object 
+ 14  SelfAppraisalQ1           984 non-null    int64  
+ 15  SelfAppraisalQ2           984 non-null    int64  
+ 16  SelfAppraisalQ3           984 non-null    int64  
+ 17  SelfAppraisalQ4           984 non-null    int64  
+ 18  SelfAppraisalQ5           984 non-null    int64  
+ 19  SelfAppraisalQ6           984 non-null    int64  
+ 20  FeedbackLastYear          984 non-null    int64  
+ 21  FeedbackThisYear          984 non-null    int64  
+ 22  SupplierValueCategory     984 non-null    object 
+ 23  IsSupplierListedComp      984 non-null    object 
+dtypes: float64(1), int64(18), object(5)
+memory usage: 184.6+ KB
+
+
+--- Code Output Cell 4 ---
+
+                          count unique         top freq         mean  \
+PerformInd                984.0    NaN         NaN  NaN     0.214431   
+FinancialHealthScore      984.0    NaN         NaN  NaN     8.394309   
+SupplierAssociationYears  984.0    NaN         NaN  NaN       39.375   
+SupplierIncome            984.0    NaN         NaN  NaN  5017.537488   
+SupplierLocationCode        984      6           D  244          NaN   
+SupplierCategory            984      4      Silver  371          NaN   
+Last3MVisit               984.0    NaN         NaN  NaN     6.971545   
+Last6MVisit               984.0    NaN         NaN  NaN    11.542683   
+Last12MVisit              984.0    NaN         NaN  NaN    15.871951   
+Last36MVisit              984.0    NaN         NaN  NaN    25.401423   
+SupplierVist6M            984.0    NaN         NaN  NaN     1.956301   
+SupplierVisits12M         984.0    NaN         NaN  NaN     5.412602   
+SupplierVisit24M          984.0    NaN         NaN  NaN      9.42378   
+Supplier_Distance           984      3           C  496          NaN   
+SelfAppraisalQ1           984.0    NaN         NaN  NaN     4.493902   
+SelfAppraisalQ2           984.0    NaN         NaN  NaN     4.619919   
+SelfAppraisalQ3           984.0    NaN         NaN  NaN     4.445122   
+SelfAppraisalQ4           984.0    NaN         NaN  NaN     4.403455   
+SelfAppraisalQ5           984.0    NaN         NaN  NaN     4.458333   
+SelfAppraisalQ6           984.0    NaN         NaN  NaN     4.528455   
+FeedbackLastYear          984.0    NaN         NaN  NaN     5.435976   
+FeedbackThisYear          984.0    NaN         NaN  NaN     5.482724   
+SupplierValueCategory       984      3  High Value  541          NaN   
+IsSupplierListedComp        984      2           N  629          NaN   
+
+                                 std     min     25%     50%     75%  \
+PerformInd                  0.410636     0.0     0.0     0.0     0.0   
+FinancialHealthScore        3.227711     1.0     6.0     8.0    10.0   
+SupplierAssociationYears   12.940297     5.0    30.0    41.0    49.0   
+SupplierIncome            621.056356  4001.0  4472.5  5018.5  5517.5   
+SupplierLocationCode             NaN     NaN     NaN     NaN     NaN   
+SupplierCategory                 NaN     NaN     NaN     NaN     NaN   
+Last3MVisit                 4.192616     0.0     4.0     7.0    11.0   
+Last6MVisit                 5.072837     0.0     8.0    12.0    15.0   
+Last12MVisit                6.060887     1.0    12.0    16.0    20.0   
+Last36MVisit                8.457448     3.0    19.0    25.0   31.25   
+SupplierVist6M              1.421074     0.0     1.0     2.0     3.0   
+SupplierVisits12M           2.668623     0.0     4.0     5.0     7.0   
+SupplierVisit24M            3.685263     0.0     7.0     9.0    12.0   
+Supplier_Distance                NaN     NaN     NaN     NaN     NaN   
+SelfAppraisalQ1             2.813274     0.0     2.0     5.0     7.0   
+SelfAppraisalQ2             2.877253     0.0     2.0     5.0     7.0   
+SelfAppraisalQ3             2.817443     0.0     2.0     4.0     7.0   
+SelfAppraisalQ4             2.872118     0.0     2.0     4.0     7.0   
+SelfAppraisalQ5             2.874148     0.0     2.0     4.0     7.0   
+SelfAppraisalQ6             2.899329     0.0     2.0     5.0     7.0   
+FeedbackLastYear            1.045246     4.0     5.0     5.0     6.0   
+FeedbackThisYear            1.033373     4.0     5.0     5.0     6.0   
+SupplierValueCategory            NaN     NaN     NaN     NaN     NaN   
+IsSupplierListedComp             NaN     NaN     NaN     NaN     NaN   
+
+                                  max  
+PerformInd                        1.0  
+FinancialHealthScore             30.0  
+SupplierAssociationYears         64.0  
+SupplierIncome            7085.989806  
+SupplierLocationCode              NaN  
+SupplierCategory                  NaN  
+Last3MVisit                      17.0  
+Last6MVisit                      23.0  
+Last12MVisit                     31.0  
+Last36MVisit                     49.0  
+SupplierVist6M                    4.0  
+SupplierVisits12M                11.0  
+SupplierVisit24M                 19.0  
+Supplier_Distance                 NaN  
+SelfAppraisalQ1                   9.0  
+SelfAppraisalQ2                   9.0  
+SelfAppraisalQ3                   9.0  
+SelfAppraisalQ4                   9.0  
+SelfAppraisalQ5                   9.0  
+SelfAppraisalQ6                   9.0  
+FeedbackLastYear                  7.0  
+FeedbackThisYear                  7.0  
+SupplierValueCategory             NaN  
+IsSupplierListedComp              NaN  
+
+--- Code Output Cell 5 ---
+
+PerformInd                  0
+FinancialHealthScore        0
+SupplierAssociationYears    0
+SupplierIncome              0
+SupplierLocationCode        0
+SupplierCategory            0
+Last3MVisit                 0
+Last6MVisit                 0
+Last12MVisit                0
+Last36MVisit                0
+SupplierVist6M              0
+SupplierVisits12M           0
+SupplierVisit24M            0
+Supplier_Distance           0
+SelfAppraisalQ1             0
+SelfAppraisalQ2             0
+SelfAppraisalQ3             0
+SelfAppraisalQ4             0
+SelfAppraisalQ5             0
+SelfAppraisalQ6             0
+FeedbackLastYear            0
+FeedbackThisYear            0
+SupplierValueCategory       0
+IsSupplierListedComp        0
+dtype: int64
+
+--- Code Output Cell 6 ---
+
+                    Variable  Type  \
+0                 PerformInd   Num   
+1                         id  Char   
+2       FinancialHealthScore   Num   
+3   SupplierAssociationYears   Num   
+4             SupplierIncome   Num   
+5       SupplierLocationCode  Char   
+6           SupplierCategory  Char   
+7                Last3MVisit   Num   
+8                 Last6MVsit   Num   
+9               Last12MVisit   Num   
+10              LAST36MVISIT   Num   
+11            SupplierVist6M   Num   
+12         SupplierVisits12M   Num   
+13          SupplierVisit24M   Num   
+14         Supplier_Distance  Char   
+15           SelfAppraisalQ1   Num   
+16           SelfAppraisalQ2   Num   
+17           SelfAppraisalQ3   Num   
+18           SelfAppraisalQ4   Num   
+19           SelfAppraisalQ5   Num   
+20           SelfAppraisalQ6   Num   
+21          FeedbackLastYear   Num   
+22          FeedbackThisYear   Num   
+23     SupplierValueCategory  Char   
+24      IsSupplierListedComp  Char   
+
+                                          Description  
+0   Post Change Management Performance — 1 = Excep...  
+1                         Supplier ID in the database  
+2   Financial Health Indicator, internally derived...  
+3     Number of years of association with the company  
+4               Income of supplier for a given period  
+5   Internal location-advantage-based coding — A, ...  
+6      Supplier categorization based on an old method  
+7   Visits by company's supplier relationship mana...  
+8   Visits by company's supplier relationship mana...  
+9   Visits by company's supplier relationship mana...  
+10  Visits by company's supplier relationship mana...  
+11  Owner of supplier company visits to the organi...  
+12  Owner of supplier company visits to the organi...  
+13  Owner of supplier company visits to the organi...  
+14  Proximity-based distance category — Close, Mid...  
+15  Self-Appraisal: Meeting delivery deadlines — S...  
+16  Self-Appraisal: Meeting order quantities — Sca...  
+17  Self-Appraisal: Meeting quality criterions — S...  
+18  Self-Appraisal: Meeting inspection criterions ...  
+19  Self-Appraisal: Meeting environment criterions...  
+20  Self-Appraisal: Meeting agility & adaptability...  
+21  Supplier feedback of the org (Last Year) — Sca...  
+22  Supplier feedback of the org (This Year) — Sca...  
+23  Supplier value to the organization — High, Mid...  
+24       Is supplier listed in stock market? — Y or N  
+
+--- Markdown Cell 7 ---
+
+## Cloumn 11,12,13
+
+--- Code Output Cell 8 ---
+
+Column: SupplierVist6M
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       1.956301
+std        1.421074
+min        0.000000
+25%        1.000000
+50%        2.000000
+75%        3.000000
+max        4.000000
+Name: SupplierVist6M, dtype: float64
+
+Value counts (sorted):
+SupplierVist6M
+0    203
+1    213
+2    185
+3    190
+4    193
+Name: count, dtype: int64
+
+Negative values: 0
+Zero values    : 203
+
+Non-integer rows: 0
+
+=== Stats by PerformInd ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  1.98  1.41  0.0  1.0  2.0  3.0  4.0
+1           211.0  1.85  1.45  0.0  1.0  2.0  3.0  4.0
+
+Median by group:
+PerformInd
+0    2.0
+1    2.0
+Name: SupplierVist6M, dtype: float64
+
+=== Correlation with PerformInd ===
+-0.038
+
+=== Column Name Fix ===
+Typo found: 'SupplierVist6M' → should be 'SupplierVisit6M'
+Renamed successfully. New name: SupplierVisit6M
+All columns: ['PerformInd', 'FinancialHealthScore', 'SupplierAssociationYears', 'SupplierIncome', 'SupplierLocationCode', 'SupplierCategory', 'Last3MVisit', 'Last6MVisit', 'Last12MVisit', 'Last36MVisit', 'SupplierVisit6M', 'SupplierVisits12M', 'SupplierVisit24M', 'Supplier_Distance', 'SelfAppraisalQ1', 'SelfAppraisalQ2', 'SelfAppraisalQ3', 'SelfAppraisalQ4', 'SelfAppraisalQ5', 'SelfAppraisalQ6', 'FeedbackLastYear', 'FeedbackThisYear', 'SupplierValueCategory', 'IsSupplierListedComp']
+
+
+--- Code Output Cell 9 ---
+
+
+
+============================================================
+Column: SupplierVisits12M
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       5.412602
+std        2.668623
+min        0.000000
+25%        4.000000
+50%        5.000000
+75%        7.000000
+max       11.000000
+Name: SupplierVisits12M, dtype: float64
+
+Value counts (sorted):
+SupplierVisits12M
+0      24
+1      52
+2      71
+3      93
+4     155
+5     113
+6     127
+7     122
+8      93
+9      60
+10     46
+11     28
+Name: count, dtype: int64
+
+Negative values: 0
+Zero values    : 24
+
+Non-integer rows: 0
+
+=== Stats by PerformInd ===
+            count  mean   std  min  25%  50%  75%   max
+PerformInd                                             
+0           773.0  5.39  2.67  0.0  4.0  5.0  7.0  11.0
+1           211.0  5.48  2.65  0.0  4.0  5.0  7.0  11.0
+
+Median by group:
+PerformInd
+0    5.0
+1    5.0
+Name: SupplierVisits12M, dtype: float64
+
+=== Correlation with PerformInd ===
+0.0129
+
+=== Column Name Consistency Check ===
+Note: 'SupplierVisits12M' mein extra 's' hai (vs SupplierVisit6M, SupplierVisit24M)
+Renaming: SupplierVisits12M → SupplierVisit12M
+Renamed successfully.
+
+
+--- Code Output Cell 10 ---
+
+
+
+============================================================
+Column: SupplierVisit24M
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       9.423780
+std        3.685263
+min        0.000000
+25%        7.000000
+50%        9.000000
+75%       12.000000
+max       19.000000
+Name: SupplierVisit24M, dtype: float64
+
+Value counts (sorted):
+SupplierVisit24M
+0       2
+1       9
+2      21
+3      24
+4      36
+5      51
+6      55
+7      98
+8     109
+9     114
+10     97
+11     92
+12     72
+13     63
+14     52
+15     30
+16     26
+17     20
+18      9
+19      4
+Name: count, dtype: int64
+
+Negative values: 0
+Zero values    : 2
+
+Non-integer rows: 0
+
+=== Stats by PerformInd ===
+            count  mean   std  min  25%  50%   75%   max
+PerformInd                                              
+0           773.0  9.45  3.70  0.0  7.0  9.0  12.0  19.0
+1           211.0  9.33  3.65  0.0  7.0  9.0  12.0  18.0
+
+Median by group:
+PerformInd
+0    9.0
+1    9.0
+Name: SupplierVisit24M, dtype: float64
+
+=== Correlation with PerformInd ===
+-0.0131
+
+
+--- Code Output Cell 11 ---
+
+
+
+============================================================
+=== CROSS-COLUMN MONOTONICITY CHECK ===
+Rule: SupplierVisit6M <= SupplierVisit12M <= SupplierVisit24M
+
+6M > 12M  violations: 0
+12M > 24M violations: 0
+
+No violations found — No fix needed.
+
+
+=== FINAL STATE — All 3 Supplier Visit Columns ===
+
+SupplierVisit6M:
+  dtype        : int64
+  Non-Null     : 984
+  Null         : 0
+  Min / Max    : 0 / 4
+  Mean / Median: 1.96 / 2.0
+
+SupplierVisit12M:
+  dtype        : int64
+  Non-Null     : 984
+  Null         : 0
+  Min / Max    : 0 / 11
+  Mean / Median: 5.41 / 5.0
+
+SupplierVisit24M:
+  dtype        : int64
+  Non-Null     : 984
+  Null         : 0
+  Min / Max    : 0 / 19
+  Mean / Median: 9.42 / 9.0
+
+Final shape: (984, 24)
+
+
+--- Markdown Cell 12 ---
+
+## Column 14: Supplier_Distance
+
+--- Code Output Cell 13 ---
+
+Column: Supplier_Distance
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : object
+
+Unique values + count:
+Supplier_Distance
+C    496
+M    281
+F    207
+Name: count, dtype: int64
+
+Whitespace rows: 0
+
+Case variations check:
+Supplier_Distance
+c    496
+m    281
+f    207
+Name: count, dtype: int64
+
+Actual unique values : ['C', 'F', 'M']
+Expected values (DD) : ['Close', 'Far', 'Mid']
+Invalid / unexpected : ['C', 'F', 'M']
+
+Abbreviation format detected: True
+
+=== PerformInd distribution by Supplier_Distance (before fix) ===
+Supplier_Distance  PerformInd
+C                  0             387
+                   1             109
+F                  0             169
+                   1              38
+M                  0             217
+                   1              64
+Name: count, dtype: int64
+
+PerformInd mean by group:
+Supplier_Distance
+C    0.2198
+F    0.1836
+M    0.2278
+Name: PerformInd, dtype: float64
+
+Abbreviations mapped to full form.
+
+=== After Fix ===
+Unique values : ['Close', 'Far', 'Mid']
+Nulls         : 0
+Supplier_Distance
+Close    496
+Mid      281
+Far      207
+Name: count, dtype: int64
+
+dtype       : object
+Non-Null    : 984
+Null        : 0
+Unique Count: 3
+Unique Vals : ['Close', 'Far', 'Mid']
+
+
+--- Code Output Cell 14 ---
+
+Column: SelfAppraisalQ1
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       4.493902
+std        2.813274
+min        0.000000
+25%        2.000000
+50%        5.000000
+75%        7.000000
+max        9.000000
+Name: SelfAppraisalQ1, dtype: float64
+
+Value counts (sorted):
+SelfAppraisalQ1
+0     90
+1    105
+2     92
+3     97
+4    101
+5    111
+6    110
+7     90
+8     99
+9     89
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–9) ===
+Below 1 : 90
+Above 9 : 0
+Invalid values : [0]
+
+Zero values (invalid) : 90
+
+=== Stats by PerformInd (before fix) ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  4.49  2.82  0.0  2.0  5.0  7.0  9.0
+1           211.0  4.53  2.80  0.0  2.0  5.0  7.0  9.0
+
+Median by group:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ1, dtype: float64
+
+=== Correlation with PerformInd ===
+0.006
+
+=== Fix: 0 → NaN → Group-wise Median Imputation ===
+Group-wise median before imputation:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ1, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+dtype         : int64
+Min / Max     : 1 / 9
+SelfAppraisalQ1
+1    105
+2     92
+3     97
+4    101
+5    201
+6    110
+7     90
+8     99
+9     89
+Name: count, dtype: int64
+
+
+--- Code Output Cell 15 ---
+
+Column: SelfAppraisalQ2
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       4.619919
+std        2.877253
+min        0.000000
+25%        2.000000
+50%        5.000000
+75%        7.000000
+max        9.000000
+Name: SelfAppraisalQ2, dtype: float64
+
+Value counts (sorted):
+SelfAppraisalQ2
+0     93
+1     99
+2     79
+3    107
+4     89
+5    115
+6     99
+7     92
+8    100
+9    111
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–9) ===
+Below 1 : 93
+Above 9 : 0
+Invalid values : [0]
+
+Zero values (invalid) : 93
+
+=== Stats by PerformInd (before fix) ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  4.56  2.87  0.0  2.0  5.0  7.0  9.0
+1           211.0  4.84  2.90  0.0  2.5  5.0  7.0  9.0
+
+Median by group:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ2, dtype: float64
+
+=== Correlation with PerformInd ===
+0.0398
+
+=== Fix: 0 → NaN → Group-wise Median Imputation ===
+Group-wise median before imputation:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ2, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+dtype         : int64
+Min / Max     : 1 / 9
+SelfAppraisalQ2
+1     99
+2     79
+3    107
+4     89
+5    208
+6     99
+7     92
+8    100
+9    111
+Name: count, dtype: int64
+
+
+--- Code Output Cell 16 ---
+
+Rows jisme koi bhi ek Q = 0  : 326
+Rows jisme saare Q = 0       : 0
+
+Ek row mein kitne Q = 0 hain:
+0    658
+1    270
+2     50
+3      6
+Name: count, dtype: int64
+
+
+--- Code Output Cell 17 ---
+
+Column: SelfAppraisalQ3
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       4.445122
+std        2.817443
+min        0.000000
+25%        2.000000
+50%        4.000000
+75%        7.000000
+max        9.000000
+Name: SelfAppraisalQ3, dtype: float64
+
+Value counts (sorted):
+SelfAppraisalQ3
+0     85
+1    106
+2    101
+3    123
+4     93
+5     92
+6     96
+7    104
+8     95
+9     89
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–9) ===
+Below 1 : 85
+Above 9 : 0
+Invalid values : [0]
+
+Zero values (invalid) : 85
+
+=== Stats by PerformInd (before fix) ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  4.52  2.82  0.0  2.0  4.0  7.0  9.0
+1           211.0  4.18  2.78  0.0  2.0  4.0  7.0  9.0
+
+Median by group:
+PerformInd
+0    4.0
+1    4.0
+Name: SelfAppraisalQ3, dtype: float64
+
+=== Correlation with PerformInd ===
+-0.0501
+
+=== Fix: 0 → NaN → Group-wise Median Imputation ===
+Group-wise median before imputation:
+PerformInd
+0    5.0
+1    4.0
+Name: SelfAppraisalQ3, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+dtype         : int64
+Min / Max     : 1 / 9
+SelfAppraisalQ3
+1    106
+2    101
+3    123
+4    110
+5    160
+6     96
+7    104
+8     95
+9     89
+Name: count, dtype: int64
+
+
+--- Code Output Cell 18 ---
+
+Column: SelfAppraisalQ4
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       4.403455
+std        2.872118
+min        0.000000
+25%        2.000000
+50%        4.000000
+75%        7.000000
+max        9.000000
+Name: SelfAppraisalQ4, dtype: float64
+
+Value counts (sorted):
+SelfAppraisalQ4
+0    104
+1    100
+2     99
+3    104
+4    106
+5     86
+6    116
+7     81
+8     86
+9    102
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–9) ===
+Below 1 : 104
+Above 9 : 0
+Invalid values : [0]
+
+Zero values (invalid) : 104
+
+=== Stats by PerformInd (before fix) ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  4.35  2.89  0.0  2.0  4.0  7.0  9.0
+1           211.0  4.59  2.81  0.0  2.0  5.0  7.0  9.0
+
+Median by group:
+PerformInd
+0    4.0
+1    5.0
+Name: SelfAppraisalQ4, dtype: float64
+
+=== Correlation with PerformInd ===
+0.0344
+
+=== Fix: 0 → NaN → Group-wise Median Imputation ===
+Group-wise median before imputation:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ4, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+dtype         : int64
+Min / Max     : 1 / 9
+SelfAppraisalQ4
+1    100
+2     99
+3    104
+4    106
+5    190
+6    116
+7     81
+8     86
+9    102
+Name: count, dtype: int64
+
+
+--- Code Output Cell 19 ---
+
+Column: SelfAppraisalQ5
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       4.458333
+std        2.874148
+min        0.000000
+25%        2.000000
+50%        4.000000
+75%        7.000000
+max        9.000000
+Name: SelfAppraisalQ5, dtype: float64
+
+Value counts (sorted):
+SelfAppraisalQ5
+0     98
+1    104
+2     96
+3    106
+4     97
+5     91
+6    105
+7     97
+8     89
+9    101
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–9) ===
+Below 1 : 98
+Above 9 : 0
+Invalid values : [0]
+
+Zero values (invalid) : 98
+
+=== Stats by PerformInd (before fix) ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  4.41  2.91  0.0  2.0  4.0  7.0  9.0
+1           211.0  4.63  2.74  0.0  2.0  5.0  7.0  9.0
+
+Median by group:
+PerformInd
+0    4.0
+1    5.0
+Name: SelfAppraisalQ5, dtype: float64
+
+=== Correlation with PerformInd ===
+0.0313
+
+=== Fix: 0 → NaN → Group-wise Median Imputation ===
+Group-wise median before imputation:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ5, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+dtype         : int64
+Min / Max     : 1 / 9
+SelfAppraisalQ5
+1    104
+2     96
+3    106
+4     97
+5    189
+6    105
+7     97
+8     89
+9    101
+Name: count, dtype: int64
+
+
+--- Code Output Cell 20 ---
+
+Column: SelfAppraisalQ6
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       4.528455
+std        2.899329
+min        0.000000
+25%        2.000000
+50%        5.000000
+75%        7.000000
+max        9.000000
+Name: SelfAppraisalQ6, dtype: float64
+
+Value counts (sorted):
+SelfAppraisalQ6
+0    101
+1     93
+2    103
+3     90
+4    101
+5    111
+6     84
+7     88
+8    109
+9    104
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–9) ===
+Below 1 : 101
+Above 9 : 0
+Invalid values : [0]
+
+Zero values (invalid) : 101
+
+=== Stats by PerformInd (before fix) ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  4.44  2.90  0.0  2.0  4.0  7.0  9.0
+1           211.0  4.84  2.88  0.0  2.0  5.0  8.0  9.0
+
+Median by group:
+PerformInd
+0    4.0
+1    5.0
+Name: SelfAppraisalQ6, dtype: float64
+
+=== Correlation with PerformInd ===
+0.056
+
+=== Fix: 0 → NaN → Group-wise Median Imputation ===
+Group-wise median before imputation:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisalQ6, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+dtype         : int64
+Min / Max     : 1 / 9
+SelfAppraisalQ6
+1     93
+2    103
+3     90
+4    101
+5    212
+6     84
+7     88
+8    109
+9    104
+Name: count, dtype: int64
+
+
+--- Code Output Cell 21 ---
+
+=== Final Range Verify — All Q columns ===
+SelfAppraisalQ1 | Nulls: 0 | Zeros: 0 | Below 1: 0 | Above 9: 0 | Min: 1 | Max: 9
+SelfAppraisalQ2 | Nulls: 0 | Zeros: 0 | Below 1: 0 | Above 9: 0 | Min: 1 | Max: 9
+SelfAppraisalQ3 | Nulls: 0 | Zeros: 0 | Below 1: 0 | Above 9: 0 | Min: 1 | Max: 9
+SelfAppraisalQ4 | Nulls: 0 | Zeros: 0 | Below 1: 0 | Above 9: 0 | Min: 1 | Max: 9
+SelfAppraisalQ5 | Nulls: 0 | Zeros: 0 | Below 1: 0 | Above 9: 0 | Min: 1 | Max: 9
+SelfAppraisalQ6 | Nulls: 0 | Zeros: 0 | Below 1: 0 | Above 9: 0 | Min: 1 | Max: 9
+
+=== Correlation Matrix — Q1 to Q6 ===
+                 SelfAppraisalQ1  SelfAppraisalQ2  SelfAppraisalQ3  \
+SelfAppraisalQ1            1.000           -0.025           -0.022   
+SelfAppraisalQ2           -0.025            1.000            0.002   
+SelfAppraisalQ3           -0.022            0.002            1.000   
+SelfAppraisalQ4           -0.025            0.017            0.021   
+SelfAppraisalQ5           -0.043           -0.040           -0.004   
+SelfAppraisalQ6           -0.041            0.042           -0.005   
+
+                 SelfAppraisalQ4  SelfAppraisalQ5  SelfAppraisalQ6  
+SelfAppraisalQ1           -0.025           -0.043           -0.041  
+SelfAppraisalQ2            0.017           -0.040            0.042  
+SelfAppraisalQ3            0.021           -0.004           -0.005  
+SelfAppraisalQ4            1.000            0.017            0.011  
+SelfAppraisalQ5            0.017            1.000           -0.007  
+SelfAppraisalQ6            0.011           -0.007            1.000  
+
+=== Each Q ka Correlation with PerformInd ===
+  SelfAppraisalQ1 : 0.0054
+  SelfAppraisalQ2 : 0.0317
+  SelfAppraisalQ3 : -0.0768
+  SelfAppraisalQ4 : 0.0237
+  SelfAppraisalQ5 : 0.0063
+  SelfAppraisalQ6 : 0.0173
+
+=== SelfAppraisal_Avg (mean of Q1-Q6) ===
+count    984.00
+mean       4.97
+std        0.98
+min        1.67
+25%        4.33
+50%        5.00
+75%        5.67
+max        7.50
+Name: SelfAppraisal_Avg, dtype: float64
+
+Correlation with PerformInd : 0.0032
+
+Median by PerformInd group:
+PerformInd
+0    5.0
+1    5.0
+Name: SelfAppraisal_Avg, dtype: float64
+
+SelfAppraisal_Avg dropped (was only for check)
+
+
+--- Markdown Cell 22 ---
+
+## Column 21: FeedbackLastYear
+
+--- Code Output Cell 23 ---
+
+Column: FeedbackLastYear
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       5.435976
+std        1.045246
+min        4.000000
+25%        5.000000
+50%        5.000000
+75%        6.000000
+max        7.000000
+Name: FeedbackLastYear, dtype: float64
+
+Value counts (sorted):
+FeedbackLastYear
+4    215
+5    326
+6    242
+7    201
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–7) ===
+Below 1 : 0
+Above 7 : 0
+
+Zero values (invalid) : 0
+
+=== Stats by PerformInd ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  5.48  1.05  4.0  5.0  5.0  6.0  7.0
+1           211.0  5.28  1.02  4.0  4.0  5.0  6.0  7.0
+
+Median by group:
+PerformInd
+0    5.0
+1    5.0
+Name: FeedbackLastYear, dtype: float64
+
+=== Correlation with PerformInd ===
+-0.0782
+
+
+--- Code Output Cell 24 ---
+
+Column: FeedbackThisYear
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : int64
+
+Basic Stats:
+count    984.000000
+mean       5.482724
+std        1.033373
+min        4.000000
+25%        5.000000
+50%        5.000000
+75%        6.000000
+max        7.000000
+Name: FeedbackThisYear, dtype: float64
+
+Value counts (sorted):
+FeedbackThisYear
+4    182
+5    365
+6    217
+7    220
+Name: count, dtype: int64
+
+=== Range Check (DD: 1–7) ===
+Below 1 : 0
+Above 7 : 0
+
+Zero values (invalid) : 0
+
+=== Stats by PerformInd ===
+            count  mean   std  min  25%  50%  75%  max
+PerformInd                                            
+0           773.0  5.49  1.02  4.0  5.0  5.0  6.0  7.0
+1           211.0  5.47  1.08  4.0  5.0  5.0  6.0  7.0
+
+Median by group:
+PerformInd
+0    5.0
+1    5.0
+Name: FeedbackThisYear, dtype: float64
+
+=== Correlation with PerformInd ===
+-0.0044
+
+=== Cross Check: FeedbackLastYear vs FeedbackThisYear ===
+LastYear mean  : 5.4360
+ThisYear mean  : 5.4827
+
+Correlation between LastYear & ThisYear : -0.0189
+
+Extreme shift rows (|diff| > 3) : 0
+
+
+--- Code Output Cell 25 ---
+
+Column: SupplierValueCategory
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : object
+
+Unique values + count:
+SupplierValueCategory
+High Value    541
+Low Value     238
+Mid Value     205
+Name: count, dtype: int64
+
+Whitespace rows: 0
+
+Case variations check:
+SupplierValueCategory
+high value    541
+low value     238
+mid value     205
+Name: count, dtype: int64
+
+Actual unique values : ['High Value', 'Low Value', 'Mid Value']
+Expected values (DD) : ['High', 'Low', 'Mid']
+Invalid / unexpected : ['High Value', 'Low Value', 'Mid Value']
+
+Fix map : {'Low Value': 'Low', 'Mid Value': 'Mid', 'High Value': 'High'}
+Fix applied.
+
+=== PerformInd distribution by SupplierValueCategory ===
+SupplierValueCategory  PerformInd
+High                   0             370
+                       1             171
+Low                    0             216
+                       1              22
+Mid                    0             187
+                       1              18
+Name: count, dtype: int64
+
+PerformInd mean by group:
+SupplierValueCategory
+High    0.3161
+Low     0.0924
+Mid     0.0878
+Name: PerformInd, dtype: float64
+
+=== After Fix ===
+Nulls         : 0
+Unique values : ['High', 'Low', 'Mid']
+SupplierValueCategory
+High    541
+Low     238
+Mid     205
+Name: count, dtype: int64
+
+
+--- Code Output Cell 26 ---
+
+Column: IsSupplierListedComp
+----------------------------------------
+Total rows     : 984
+Non-null count : 984
+Missing count  : 0
+Missing %      : 0.00%
+
+Data type      : object
+
+Unique values + count:
+IsSupplierListedComp
+N    629
+Y    355
+Name: count, dtype: int64
+
+Whitespace rows: 0
+
+Case variations check:
+IsSupplierListedComp
+n    629
+y    355
+Name: count, dtype: int64
+
+Actual unique values : ['N', 'Y']
+Expected values (DD) : ['N', 'Y']
+Invalid / unexpected : None
+
+=== PerformInd distribution by IsSupplierListedComp ===
+IsSupplierListedComp  PerformInd
+N                     0             504
+                      1             125
+Y                     0             269
+                      1              86
+Name: count, dtype: int64
+
+PerformInd mean by group:
+IsSupplierListedComp
+N    0.1987
+Y    0.2423
+Name: PerformInd, dtype: float64
+
+=== Final State ===
+Nulls         : 0
+Unique values : ['N', 'Y']
+IsSupplierListedComp
+N    629
+Y    355
+Name: count, dtype: int64
+
+
+==================================================
+Notebook: EDA.ipynb
+==================================================
+
+
+--- Code Output Cell 3 ---
+
+Shape: (984, 24)
+
+Dtypes:
+ PerformInd                   int64
+FinancialHealthScore         int64
+SupplierAssociationYears     int64
+SupplierIncome               int64
+SupplierLocationCode        object
+SupplierCategory            object
+Last3MVisit                  int64
+Last6MVisit                  int64
+Last12MVisit                 int64
+Last36MVisit                 int64
+SupplierVisit6M              int64
+SupplierVisit12M             int64
+SupplierVisit24M             int64
+Supplier_Distance           object
+SelfAppraisalQ1              int64
+SelfAppraisalQ2              int64
+SelfAppraisalQ3              int64
+SelfAppraisalQ4              int64
+SelfAppraisalQ5              int64
+SelfAppraisalQ6              int64
+FeedbackLastYear             int64
+FeedbackThisYear             int64
+SupplierValueCategory       object
+IsSupplierListedComp        object
+dtype: object
+
+Missing values:
+ PerformInd                  0
+FinancialHealthScore        0
+SupplierAssociationYears    0
+SupplierIncome              0
+SupplierLocationCode        0
+SupplierCategory            0
+Last3MVisit                 0
+Last6MVisit                 0
+Last12MVisit                0
+Last36MVisit                0
+SupplierVisit6M             0
+SupplierVisit12M            0
+SupplierVisit24M            0
+Supplier_Distance           0
+SelfAppraisalQ1             0
+SelfAppraisalQ2             0
+SelfAppraisalQ3             0
+SelfAppraisalQ4             0
+SelfAppraisalQ5             0
+SelfAppraisalQ6             0
+FeedbackLastYear            0
+FeedbackThisYear            0
+SupplierValueCategory       0
+IsSupplierListedComp        0
+dtype: int64
+
+
+--- Code Output Cell 5 ---
+
+
+Numeric columns (19): ['PerformInd', 'FinancialHealthScore', 'SupplierAssociationYears', 'SupplierIncome', 'Last3MVisit', 'Last6MVisit', 'Last12MVisit', 'Last36MVisit', 'SupplierVisit6M', 'SupplierVisit12M', 'SupplierVisit24M', 'SelfAppraisalQ1', 'SelfAppraisalQ2', 'SelfAppraisalQ3', 'SelfAppraisalQ4', 'SelfAppraisalQ5', 'SelfAppraisalQ6', 'FeedbackLastYear', 'FeedbackThisYear']
+Categorical columns (5): ['SupplierLocationCode', 'SupplierCategory', 'Supplier_Distance', 'SupplierValueCategory', 'IsSupplierListedComp']
+
+
+--- Code Output Cell 6 ---
+
+PerformInd
+0    773
+1    211
+Name: count, dtype: int64
+---
+PerformInd
+0    78.556911
+1    21.443089
+Name: proportion, dtype: float64
+
+<Figure size 640x480 with 1 Axes>
+
+--- Markdown Cell 7 ---
+
+### Observation 1 - Target Variable
+- Data is imbalanced: 78.5% Poor vs 21.4% Good performers
+- This means simple accuracy metric will be misleading
+- Will need to use SMOTE / class_weight='balanced' during modelling
+
+--- Markdown Cell 8 ---
+
+# Financial Side EDA Thinking
+
+--- Code Output Cell 9 ---
+
+<Figure size 1400x500 with 2 Axes>
+
+--- Markdown Cell 10 ---
+
+- "Jo suppliers financially healthy hain (score zyada), woh better perform karte hain
+- "SupplierIncome se performance predict nahi hoti — income se koi fark nahi padta
+
+--- Code Output Cell 11 ---
+
+Outlier Rows ka Full Profile:
+     FinancialHealthScore  SupplierIncome SupplierCategory  PerformInd
+285                    17            4763             Gold           0
+742                    19            5428             Gold           0
+839                    30            7085           Silver           1
+844                    17            5655              Tin           1
+845                    17            7085              Tin           1
+850                    22            7085           Silver           1
+853                    21            5630         Platinum           1
+866                    21            7085              Tin           1
+871                    17            7085             Gold           1
+874                    22            5592           Silver           1
+886                    18            7085             Gold           1
+889                    18            7085           Silver           1
+914                    17            7085              Tin           1
+928                    30            7085           Silver           1
+953                    17            7085           Silver           1
+983                    20            7085              Tin           1
+
+Normal data ka max: 16
+Outlier values: [17 19 30 17 17 22 21 21 17 22 18 18 17 30 17 20]
+
+Mean: 8.39
+Std: 3.23
+Min: 1
+Max: 30
+
+
+--- Markdown Cell 12 ---
+
+### Outlier Analysis — FinancialHealthScore
+- 16 outliers found (values 17-30, normal max = 16)
+- 14/16 outliers are GOOD performers (PerformInd = 1)
+- Pattern is meaningful — high score = better performance
+- Decision: RETAIN outliers (genuine data, not errors)
+
+--- Markdown Cell 13 ---
+
+#  Visit Activity supplier aur company 
+
+--- Code Output Cell 14 ---
+
+<Figure size 1800x1000 with 8 Axes>
+            Last3MVisit  Last6MVisit  Last12MVisit  Last36MVisit  \
+PerformInd                                                         
+0                   7.0         12.0          16.0          25.0   
+1                   7.0         12.0          16.0          25.0   
+
+            SupplierVisit6M  SupplierVisit12M  SupplierVisit24M  
+PerformInd                                                       
+0                       2.0               5.0               9.0  
+1                       2.0               5.0               9.0  
+
+
+--- Markdown Cell 15 ---
+
+### Observation 3 - Visit Activity
+- ALL visit columns show IDENTICAL medians for Poor vs Good
+- Visit frequency has NO impact on supplier performance
+- Business Recommendation: Focus resources elsewhere, 
+  not on increasing visit frequency
+
+--- Markdown Cell 16 ---
+
+# Self Appraisal Scores
+
+--- Code Output Cell 17 ---
+
+<Figure size 1600x1000 with 6 Axes>
+            SelfAppraisalQ1  SelfAppraisalQ2  SelfAppraisalQ3  \
+PerformInd                                                      
+0                       5.0              5.0              5.0   
+1                       5.0              5.0              4.0   
+
+            SelfAppraisalQ4  SelfAppraisalQ5  SelfAppraisalQ6  
+PerformInd                                                     
+0                       5.0              5.0              5.0  
+1                       5.0              5.0              5.0  
+
+
+--- Markdown Cell 18 ---
+
+### Observation 4 - Self Appraisal Scores
+- Almost all Q1-Q6 scores identical for Poor vs Good (median = 5)
+- Only Q3 shows slight difference (Good=4, Poor=5)
+- Self Appraisal is NOT a reliable performance indicator
+- Business Insight: Supplier self-rating should not be 
+  used as evaluation criteria — they rate themselves similarly
+  regardless of actual performance!
+
+--- Markdown Cell 19 ---
+
+## SupplierCategory, Distance, ValueCategory
+
+--- Code Output Cell 20 ---
+
+<Figure size 1600x1200 with 4 Axes>
+
+SupplierCategory:
+SupplierCategory
+Gold        18.2
+Platinum    15.4
+Silver      18.9
+Tin         29.5
+Name: PerformInd, dtype: float64
+
+Supplier_Distance:
+Supplier_Distance
+Close    22.0
+Far      18.4
+Mid      22.8
+Name: PerformInd, dtype: float64
+
+SupplierValueCategory:
+SupplierValueCategory
+High    31.6
+Low      9.2
+Mid      8.8
+Name: PerformInd, dtype: float64
+
+IsSupplierListedComp:
+IsSupplierListedComp
+N    19.9
+Y    24.2
+Name: PerformInd, dtype: float64
+
+
+--- Markdown Cell 21 ---
+
+### Observation 5 - Categorical Variables
+- SupplierValueCategory → STRONGEST predictor (High=31.6% vs Low=8.8%)
+- IsSupplierListedComp → Mild effect (Listed=24.2%)
+- Supplier_Distance → Weak effect (Far slightly worse)
+- SupplierCategory → Surprising! Tin best, Platinum worst
+- Key Insight: Value category matters more than prestige category!
+
+--- Code Output Cell 22 ---
+
+<Figure size 1800x500 with 3 Axes>
+Association Years Median:
+PerformInd
+0    43.0
+1    25.0
+Name: SupplierAssociationYears, dtype: float64
+
+Location Performance %:
+SupplierLocationCode
+A    16.7
+B    22.1
+C    15.4
+D    19.7
+E    23.9
+F    30.8
+Name: PerformInd, dtype: float64
+
+
+--- Markdown Cell 23 ---
+
+### Observation 6 - Years & Location
+- SupplierAssociationYears → Strong predictor!
+  Good performers = newer suppliers (median 25 yrs)
+  Poor performers = older suppliers (median 43 yrs)
+- SupplierLocationCode → Matters!
+  Location F = 30.8% (best)
+  Location C = 15.4% (worst)
+- Business Insight: Newer suppliers & Location F 
+  should be prioritized!
+
+--- Code Output Cell 24 ---
+
+<Figure size 1800x500 with 3 Axes>
+Medians:
+            FeedbackLastYear  FeedbackThisYear  FeedbackImprovement
+PerformInd                                                         
+0                        5.0               5.0                  0.0
+1                        5.0               5.0                  0.0
+
+
+==================================================
+Notebook: Feature_Eng.ipynb
+==================================================
+
+
+--- Code Output Cell 3 ---
+
+
+SupplierLocationCode:
+SupplierLocationCode
+D    244
+B    190
+C    188
+F    169
+E    109
+A     84
+Name: count, dtype: int64
+Unique values: ['E' 'B' 'C' 'A' 'D' 'F']
+
+SupplierCategory:
+SupplierCategory
+Silver      371
+Gold        303
+Tin         271
+Platinum     39
+Name: count, dtype: int64
+Unique values: ['Silver' 'Gold' 'Tin' 'Platinum']
+
+Supplier_Distance:
+Supplier_Distance
+Close    496
+Mid      281
+Far      207
+Name: count, dtype: int64
+Unique values: ['Close' 'Mid' 'Far']
+
+SupplierValueCategory:
+SupplierValueCategory
+High    541
+Low     238
+Mid     205
+Name: count, dtype: int64
+Unique values: ['Mid' 'Low' 'High']
+
+IsSupplierListedComp:
+IsSupplierListedComp
+N    629
+Y    355
+Name: count, dtype: int64
+Unique values: ['Y' 'N']
+
+
+--- Code Output Cell 4 ---
+
+New Shape: (984, 30)
+
+New Columns: ['PerformInd', 'FinancialHealthScore', 'SupplierAssociationYears', 'SupplierIncome', 'Last3MVisit', 'Last6MVisit', 'Last12MVisit', 'Last36MVisit', 'SupplierVisit6M', 'SupplierVisit12M', 'SupplierVisit24M', 'Supplier_Distance', 'SelfAppraisalQ1', 'SelfAppraisalQ2', 'SelfAppraisalQ3', 'SelfAppraisalQ4', 'SelfAppraisalQ5', 'SelfAppraisalQ6', 'FeedbackLastYear', 'FeedbackThisYear', 'SupplierValueCategory', 'IsSupplierListedComp', 'SupplierLocationCode_B', 'SupplierLocationCode_C', 'SupplierLocationCode_D', 'SupplierLocationCode_E', 'SupplierLocationCode_F', 'SupplierCategory_Platinum', 'SupplierCategory_Silver', 'SupplierCategory_Tin']
+
+Dtypes:
+PerformInd                   int64
+FinancialHealthScore         int64
+SupplierAssociationYears     int64
+SupplierIncome               int64
+Last3MVisit                  int64
+Last6MVisit                  int64
+Last12MVisit                 int64
+Last36MVisit                 int64
+SupplierVisit6M              int64
+SupplierVisit12M             int64
+SupplierVisit24M             int64
+Supplier_Distance            int64
+SelfAppraisalQ1              int64
+SelfAppraisalQ2              int64
+SelfAppraisalQ3              int64
+SelfAppraisalQ4              int64
+SelfAppraisalQ5              int64
+SelfAppraisalQ6              int64
+FeedbackLastYear             int64
+FeedbackThisYear             int64
+SupplierValueCategory        int64
+IsSupplierListedComp         int64
+SupplierLocationCode_B       int64
+SupplierLocationCode_C       int64
+SupplierLocationCode_D       int64
+SupplierLocationCode_E       int64
+SupplierLocationCode_F       int64
+SupplierCategory_Platinum    int64
+SupplierCategory_Silver      int64
+SupplierCategory_Tin         int64
+dtype: object
+
+Sample:
+
+
+--- Code Output Cell 5 ---
+
+PerformInd                   1.000000
+FinancialHealthScore         0.264645
+SupplierValueCategory        0.249242
+SupplierCategory_Tin         0.121329
+SupplierLocationCode_F       0.103474
+Last3MVisit                  0.080363
+SupplierIncome               0.058896
+IsSupplierListedComp         0.050927
+Last12MVisit                 0.037612
+SelfAppraisalQ2              0.031715
+Last6MVisit                  0.030031
+SelfAppraisalQ4              0.023721
+SupplierLocationCode_E       0.020726
+SelfAppraisalQ6              0.017320
+SupplierVisit12M             0.012942
+SupplierLocationCode_B       0.007892
+SelfAppraisalQ5              0.006260
+SelfAppraisalQ1              0.005407
+FeedbackThisYear            -0.004446
+Last36MVisit                -0.004599
+SupplierVisit24M            -0.013053
+SupplierLocationCode_D      -0.024777
+Supplier_Distance           -0.028209
+SupplierCategory_Platinum   -0.029988
+SupplierVisit6M             -0.037968
+SupplierCategory_Silver     -0.048812
+SupplierLocationCode_C      -0.071254
+SelfAppraisalQ3             -0.076755
+FeedbackLastYear            -0.078192
+SupplierAssociationYears    -0.444178
+Name: PerformInd, dtype: float64
+
+
+--- Code Output Cell 6 ---
+
+X shape: (984, 29)
+y shape: (984,)
+
+Class distribution:
+PerformInd
+0    773
+1    211
+Name: count, dtype: int64
+
+
+--- Code Output Cell 7 ---
+
+X_train: (787, 29)
+X_test: (197, 29)
+
+Train class distribution:
+PerformInd
+0    78.526048
+1    21.473952
+Name: proportion, dtype: float64
+
+Test class distribution:
+PerformInd
+0    78.680203
+1    21.319797
+Name: proportion, dtype: float64
+
+
+--- Code Output Cell 8 ---
+
+✅ Feature Scaling Done!
+
+
+--- Code Output Cell 9 ---
+
+✅ Saved Scaled Data! train_test_data.pkl
+X_train_scaled: (787, 29)
+X_test_scaled: (197, 29)
+
+
+==================================================
+Notebook: model.ipynb
+==================================================
+
+
+--- Code Output Cell 1 ---
+
+🚀 Training models + CV + Threshold Tuning...
+
+📊 Full Comparison Table (All Models × All Thresholds):
+              Model  Threshold  Accuracy  Precision  Recall  F1-Score  ROC-AUC  CV-AUC Mean  CV-AUC Std
+  Gradient Boosting        0.3    0.8629     0.6744  0.6905    0.6824   0.8705       0.8629      0.0186
+  Gradient Boosting        0.4    0.8731     0.7073  0.6905    0.6988   0.8705       0.8629      0.0186
+  Gradient Boosting        0.5    0.8832     0.7879  0.6190    0.6933   0.8705       0.8629      0.0186
+  Gradient Boosting        0.6    0.8731     0.7742  0.5714    0.6575   0.8705       0.8629      0.0186
+Logistic Regression        0.3    0.8325     0.5957  0.6667    0.6292   0.8359       0.8352      0.0279
+Logistic Regression        0.4    0.8528     0.6667  0.6190    0.6420   0.8359       0.8352      0.0279
+Logistic Regression        0.5    0.8579     0.7333  0.5238    0.6111   0.8359       0.8352      0.0279
+Logistic Regression        0.6    0.8579     0.7500  0.5000    0.6000   0.8359       0.8352      0.0279
+      Random Forest        0.3    0.8629     0.6471  0.7857    0.7097   0.8821       0.8707      0.0315
+      Random Forest        0.4    0.8782     0.7368  0.6667    0.7000   0.8821       0.8707      0.0315
+      Random Forest        0.5    0.8782     0.8214  0.5476    0.6571   0.8821       0.8707      0.0315
+      Random Forest        0.6    0.8477     0.8333  0.3571    0.5000   0.8821       0.8707      0.0315
+
+🏆 Best Combination:
+   Model     : Random Forest
+   Threshold : 0.3
+   F1-Score  : 0.7097
+   Recall    : 0.7857
+   CV-AUC    : 0.8707 ± 0.0315
+
+
+--- Markdown Cell 2 ---
+
+3 models × 4 thresholds = **12 combinations** tested  
+Metric priority: **Recall > F1 > Precision** *(miss karna zyada costly hai)*
+
+### Decision
+**Random Forest @ threshold = 0.3** — final model  
+79% bad suppliers pakde ja rahe hain *(42 mein se 33)*
+
+### ⚡ Next Step
+GridSearchCV on Random Forest → hyperparameters tune karo → check karo Recall 0.79 se aur upar jaata hai ya nahi
+"""
+
+--- Markdown Cell 3 ---
+
+# GridSearchCV on Random Forest → hyperparameters tune
+
+--- Code Output Cell 4 ---
+
+🔍 GridSearchCV running... thoda time lagega
+
+Fitting 5 folds for each of 72 candidates, totalling 360 fits
+
+✅ Best Params: {'class_weight': 'balanced', 'max_depth': 5, 'min_samples_split': 5, 'n_estimators': 300}
+✅ Best CV F1:  0.7249
+
+📊 Tuned RF @ threshold 0.3:
+   F1-Score : 0.5315
+   Recall   : 0.9048
+   ROC-AUC  : 0.8886
+
+📈 Improvement vs Default RF @ 0.3:
+   F1     : 0.7097  →  0.5315
+   Recall : 0.7857  →  0.9048
+
+
+--- Markdown Cell 5 ---
+
+`class_weight=balanced` ne model ko aggressive bana diya → Recall badhi 
+but F1 gira → threshold dobara tune karna padega.
+
+--- Markdown Cell 6 ---
+
+## Cell 3 — Tuned Model: Threshold Re-evaluation
+
+--- Code Output Cell 7 ---
+
+Thresh 0.3 | F1: 0.5315 | Recall: 0.9048 | Precision: 0.3762
+Thresh 0.4 | F1: 0.6392 | Recall: 0.7381 | Precision: 0.5636
+Thresh 0.5 | F1: 0.7160 | Recall: 0.6905 | Precision: 0.7436
+Thresh 0.6 | F1: 0.6857 | Recall: 0.5714 | Precision: 0.8571
+
+
+--- Markdown Cell 8 ---
+
+### Result
+Tuned model ki probability distribution shift ho gayi — isliye 0.3 threshold
+ab valid nahi. Sabhi thresholds dobara check kiye.
+### Observation
+Koi ek clear winner nahi — **business context decide karega** kaun sa threshold sahi hai.
+
+--- Markdown Cell 9 ---
+
+## Cell 4 — Confusion Matrix: Actual Numbers 
+
+--- Code Output Cell 10 ---
+
+<Figure size 1800x400 with 4 Axes>
+✅ Saved!
+
+
+--- Markdown Cell 11 ---
+
+### Metrics (0.72, 0.69) abstract lagte hain. Confusion matrix se actual
+supplier counts dikhte hain — **kitne miss hue, kitne false alarm**. Yahi
+business ko samajh aata hai.
+> **FN** = bad supplier approve hua → direct loss  
+> **FP** = good supplier reject hua → deal miss
+
+--- Markdown Cell 12 ---
+
+## Cell 5 — Cost Analysis: ₹ Mein Decision
+
+--- Code Output Cell 13 ---
+
+💰 Cost Analysis — Threshold Comparison
+======================================================================
+ Threshold  FN (Miss)  FP (False Alarm)  FN Cost (₹)  FP Cost (₹)  Total Cost (₹)  Amount Saved (₹)
+       0.3          4                63         6000        63000           69000             57000
+       0.4         11                24        16500        24000           40500             46500
+       0.5         13                10        19500        10000           29500             43500
+       0.6         18                 4        27000         4000           31000             36000
+======================================================================
+
+✅ Minimum Cost Threshold : 0.5
+💵 Maximum Amount Saved  : ₹57,000
+
+
+--- Markdown Cell 14 ---
+
+### Result
+FN aur FP dono costly hain, but alag alag:
+- **FN cost = ₹1,500** (₹1,000 diya + ₹500 operational loss)
+- **FP cost = ₹1,000** (deal miss)
+### Decision — Threshold 0.4 Chosen ✅
+Math mein 0.5 cheapest tha (₹29,500), lekin **business requirement** thi:
+*"paisa bhi kam lage aur supplier bhi haath se na jaaye."*
+
+Threshold 0.4 = **best balance** — 31/42 bad suppliers pakde + cost reasonable (₹40,500).
+
+--- Markdown Cell 15 ---
+
+## Cell 6 — 12-Month Future Simulation
+
+--- Code Output Cell 16 ---
+
+📅 12-Month Future Simulation — RF @ Threshold 0.4
+==========================================================================================
+ Month  Total Suppliers  Bad Caught (TP)  Missed Bad (FN)  False Alarm (FP)  FN Cost (₹)  FP Cost (₹)  Total Cost (₹)  Amount Saved (₹)  Net Benefit (₹)
+     1               50                8                3                 6         4500         6000           10500             12000             1500
+     2               50                8                3                 6         4500         6000           10500             12000             1500
+     3               50                8                3                 6         4500         6000           10500             12000             1500
+     4               50                8                3                 6         4500         6000           10500             12000             1500
+     5               50                8                3                 6         4500         6000           10500             12000             1500
+     6               50                8                3                 6         4500         6000           10500             12000             1500
+     7               50                8                3                 6         4500         6000           10500             12000             1500
+     8               50                8                3                 6         4500         6000           10500             12000             1500
+     9               50                8                3                 6         4500         6000           10500             12000             1500
+    10               50                8                3                 6         4500         6000           10500             12000             1500
+    11               50                8                3                 6         4500         6000           10500             12000             1500
+    12               50                8                3                 6         4500         6000           10500             12000             1500
+==========================================================================================
+
+📊 Annual Summary:
+   Total Cost Incurred : ₹126,000
+   Total Amount Saved  : ₹144,000
+   Net Annual Benefit  : ₹18,000
+
+🆚 Without Model (approve all) Annual Loss:
+   ₹198,000  (har bad supplier approve hota)
+
+✅ Model ne bachaya : ₹72,000 annually
+
+
+--- Markdown Cell 17 ---
+
+* Model sirf test data pe achha hai — yeh kaafi nahi. Future mein **real business
+value** kya hogi? 50 suppliers/month assumption pe simulate kiya.
+* Model lagane se company annually **₹72,000 bachati hai** — aur yeh conservative
+estimate hai (sirf 50 suppliers/month pe).
+
+--- Code Output Cell 18 ---
+
+✅ Tuned RF Model Saved — tuned_rf_model.pkl
+   Params: {'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': 'balanced', 'criterion': 'gini', 'max_depth': 5, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 5, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 300, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}
+
+
+==================================================
+Notebook: ROC CURVE.ipynb
+==================================================
+
+
+--- Code Output Cell 1 ---
+
+<Figure size 1400x500 with 2 Axes>
+✅ Saved: roc_pr_curves.png
+
+📊 ROC-AUC  → Default: 0.8821 | Tuned: 0.8886
+📊 Avg Prec → Default: 0.7186 | Tuned: 0.7442
+
+
+--- Code Output Cell 2 ---
+
+<Figure size 800x550 with 1 Axes>
+<Figure size 800x550 with 2 Axes>
+C:\Users\eyess\AppData\Local\Temp\ipykernel_18232\2601423279.py:46: UserWarning: Glyph 10060 (\N{CROSS MARK}) missing from font(s) DejaVu Sans.
+  plt.tight_layout()
+C:\Users\eyess\miniconda3\Lib\site-packages\IPython\core\pylabtools.py:170: UserWarning: Glyph 10060 (\N{CROSS MARK}) missing from font(s) DejaVu Sans.
+  fig.canvas.print_figure(bytes_io, **kw)
+
+<Figure size 800x650 with 3 Axes>
+
+--- Markdown Cell 3 ---
+
+## 🔍 SHAP Analysis — Model Explainability
+
+**Goal:** Model ke andar jhhaankna — *kyun* koi supplier bad predict hua,
+aur *konse features* sabse zyada matter karte hain.
+
+---
+
+### Plot 1 — Global Feature Importance (Bar)
+
+Top 3 features jo model ke decisions drive karte hain:
+
+| Rank | Feature | SHAP Value |
+|---|---|---|
+| 1 | `SupplierAssociationYears` | 0.148 — **dominant** |
+| 2 | `SupplierValueCategory` | 0.071 |
+| 3 | `FinancialHealthScore` | 0.035 |
+
+Baaki features (Last3MVisit, SelfAppraisalQ3, etc.) — relatively low impact.
+
+---
+
+### Plot 2 — Global Direction & Impact (Dot)
+
+| Feature | Direction | Matlab |
+|---|---|---|
+| `SupplierAssociationYears` | High value → **Bad** (pink right) | Purana supplier = risky |
+| `SupplierValueCategory` | High value → **Good** (pink left) | High value category = safe |
+| `FinancialHealthScore` | High value → **Good** (pink left) | Financially strong = safe |
+| `Last3MVisit` | High → Bad | Recent visits zyada = red flag |
+
+> 💡 **Key Insight:** `SupplierAssociationYears` ka EDA mein bhi
+> correlation -0.44 tha — SHAP ne confirm kiya.
+> **Purane suppliers deteriorate karte hain over time.**
+
+---
+
+### Plot 3 — Local Explanation (Supplier #78)
+
+**Predicted: Bad ❌ | Probability: 0.84 | Actual: Bad ❌ ✅ (sahi pakda)**
+
+Model baseline = 0.499 → Final prediction = 0.845
+
+| Feature | Value | Push |
+|---|---|---|
+| `SupplierAssociationYears` | -1.748 (scaled) | **+0.16** → Bad |
+| `FinancialHealthScore` | 4.144 (scaled) | **+0.08** → Bad |
+| `SupplierIncome` | 3.295 (scaled) | **+0.06** → Bad |
+| `SupplierValueCategory` | 0.83 | **+0.05** → Bad |
+| `SelfAppraisalQ3` | 1.68 | **-0.02** → Good (thoda bachaya) |
+
+**Story:** Yeh supplier purana hai (`SupplierAssociationYears` strongly bad push),
+financially bhi weak signal de raha hai — model ne confidently 84% bad predict kiya
+aur **sahi tha.**
+
+---
+
+### ✅ SHAP Summary
+
+- Model **interpretable** hai — black box nahi
+- `SupplierAssociationYears` single most important feature
+- Local explanation se **individual supplier ko justify** kar sakte hain
+  business team ke saamne
+
+---
+
+### ⚡ Next Step
+**New Supplier Prediction Pipeline** — raw data dalo, prediction + reason aaye
